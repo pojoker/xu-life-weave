@@ -1,0 +1,1455 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#121931"><meta name="version" content="0.5.0+8d8746b6"><title>重生，我回到了拿到许总大礼包的那一天 · 流年篇 · 一生相逢</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#21233d;--paper:#fff3d6;--sun:#ffd163;--deep:#11192f;--dim:#b7c9eb;--sea:#1a635e;color:#fff3d6;font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;background:#10182f}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#394673,#10182f 74%)}
+*{scrollbar-width:thin;scrollbar-color:#a7947f33 transparent}
+p,h1,h2,h3,figure{margin:0}
+small{display:block;font-weight:500;line-height:1.5;font-size:13px}
+canvas{image-rendering:pixelated;display:block}
+main{max-width:536px;margin:auto}
+button{font:inherit;font-weight:740;line-height:1.4;letter-spacing:.02em;background:#2d4068;border:1px solid #6885ad;color:#fffbeb;padding:10px 12px;min-height:44px;border-radius:5px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px dotted #fd7d45;outline-offset:2px}
+button:active:enabled{transform:translateY(2px)}
+button:disabled{cursor:default;opacity:.5}
+button.main{background:var(--sun);color:var(--ink);border:2px solid #1b1833;font-size:17px;box-shadow:inset 0 3px #ffedac,inset 0 -4px #ec8c2e,0 2px #111932;min-height:51px}
+button.light{background:#fff9e9;color:var(--ink);border:2px solid #222944;box-shadow:0 2px #252b46}
+nav,.row,.between{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.row>*{flex:1;min-width:0}
+nav{padding:7px 12px}
+nav strong{display:flex;align-items:center;gap:7px;color:var(--sun);letter-spacing:.04em}
+.icon{width:26px;height:26px}
+nav button{padding:6px 10px;background:#162340c7;font-size:14px}
+.cover{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.hero{position:relative;isolation:isolate}
+.hero canvas{width:100%;height:clamp(256px,42svh,405px)}
+.hero:after{position:absolute;inset:0;content:"";background:linear-gradient(#121b44a8,#18245022 46%,transparent 65%);z-index:1}
+.hero h1{position:absolute;left:5%;top:3%;z-index:2;line-height:1.26;letter-spacing:.015em;font-size:clamp(23px,6.8vw,33px);font-weight:950;text-shadow:0 3px #18182f,3px 0 #18182f,-2px 0 #18182f,0 -2px #18182f,3px 4px #18182f}
+.hero h1 b{font-size:1.46em;color:var(--sun)}.hero em{font-style:normal;color:#ffb341}
+.pane{margin:12px;background:var(--paper);color:var(--ink);border:2px solid var(--ink);border-radius:6px;box-shadow:0 3px #55658c;padding:14px}
+.ticket{position:relative;background:#ffdf9e;color:#432331;border:1px solid #c36c39;box-shadow:inset 0 0 0 3px #ffeac1;padding:10px 13px;border-radius:3px}
+.ticket .between{font-size:13px;font-weight:700;letter-spacing:.08em;padding-bottom:6px;border-bottom:1px dashed #c48c59;color:#a13a2c}
+.ticket .between span:first-child{color:#fff7c9;background:#ae3827;padding:1px 6px;border-radius:2px}
+.ticket h2{font-size:clamp(19px,5.6vw,24px);margin:7px 0 0;line-height:1.4}
+.ticket h2 b{color:#b02c23}
+.ticket p{font-size:15px;margin:4px 0 1px}
+.ticket:after{content:"";display:block;height:3px;background:repeating-linear-gradient(90deg,#af613b 0 2px,transparent 2px 5px,#af613b 5px 6px,transparent 6px 11px);margin-top:7px;opacity:.58}
+.cover .pane{position:relative;margin-top:-12px;z-index:3}
+.intro{font-size:15px;line-height:1.55;margin:13px 0}
+.actions{display:grid;gap:9px}
+.foot{font-size:12px;color:#abbedf;text-align:center;margin:12px}
+.relic{color:#a7e9d0;margin:10px 0;font-size:14px}
+.draft{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.draft button{text-align:left;background:#fff9e9;border:2px solid #ad997c;color:var(--ink);padding:10px}
+.draft small{font-size:13px;line-height:1.42;margin:5px 0}
+.draft .sel{border-color:#10695a;background:#d5efce;box-shadow:inset 0 -3px #89b791;color:#114e43}
+.draft .benefit{color:var(--sea);font-size:12px;font-weight:700}
+.hint{font-size:13px;color:#614f49}
+.run{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:#151f3b;box-shadow:0 0 22px #0b122578}
+.run nav,.hud,.bar{flex-shrink:0}
+.hud{padding:3px 12px 10px;color:#f3f5ff;border-bottom:3px solid #445574;box-shadow:0 4px #09112755}
+.person{display:flex;gap:10px;align-items:center}
+.face{width:53px;height:53px;border:2px solid #080f26;box-shadow:1px 2px #7887a7}
+.age{font-size:22px;color:var(--sun);font-weight:850;line-height:1.25}
+.person small{color:#bccee9}
+.person .bio{flex:1}
+.meters{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:9px}
+.meters .between{font-size:13px}
+.track{display:flex;gap:2px;margin-top:4px}
+.track i{height:6px;background:#374768;flex:1}
+.track .on{background:var(--c)}
+.debt{background:#2d3758;padding:5px 9px;line-height:1.5;margin-top:10px;font-size:14px;color:#f9dfbd;border-left:3px solid #eb8753}
+.debt.free{color:#aaedca;border-color:#99dc9e}
+#log{flex:1;overflow:auto;overscroll-behavior:contain;min-height:0;background:var(--paper);color:var(--ink);padding:0 13px 18px;overflow-anchor:none}
+.entry{display:grid;grid-template-columns:43px 1fr;align-items:start;gap:10px;padding:14px 0 13px;position:relative;border-bottom:1px dashed #cbb595}
+.entry>div{min-width:0}
+.entry .year{background:#efe0bd;color:#624f49;font-size:13px;text-align:center;font-weight:700;border-radius:4px;padding:3px 0;white-space:nowrap;line-height:1.45}
+.entry.great .year{background:#b6382a;color:#fff5dd}
+.entry p{font-size:16px;line-height:1.68;overflow-wrap:anywhere}
+.chip{display:inline-block;margin:0 5px 4px 0;font-size:12px;line-height:1.6;padding:1px 6px;background:#e6d9f2;color:#554075;border-radius:3px;font-weight:740}
+.chip.good{background:#cee8d2;color:#185a4f}.chip.bad{background:#fad5bd;color:#973224}
+.born{margin-top:10px;box-shadow:0 2px #8c765955}
+.born canvas{width:100%;aspect-ratio:144/50;object-fit:cover}
+.entry .ticket{margin-top:8px;padding:8px 10px}
+.entry .ticket h2{font-size:18px}
+.entry .ticket p{font-size:14px}
+.bar{background:#1c2949;padding:10px 11px max(12px,env(safe-area-inset-bottom));box-shadow:0 -3px #0002}
+.bar .row{gap:7px}
+.bar .row button{font-size:15px;padding:10px 3px;min-height:48px}
+.bar .row .main{flex:1.32}
+.bar p{font-size:15px;margin-bottom:8px}
+.bar .pick .main,.bar .pick .light{flex:1}
+.bar .small{text-align:center;font-size:13px;margin-top:6px;color:#bfcee7}
+.bar .small button{min-height:35px;font-size:14px;padding:6px 13px}
+.big{color:#a53825;font-size:26px;line-height:1.3;font-weight:850;letter-spacing:.04em}
+.yearbook .between{gap:15px}
+.yearbook .frame{margin:13px 0;border:3px solid #2c3049}
+.frame canvas{width:100%;aspect-ratio:144/55}
+.yearbook p{margin:10px 0}
+.caption{color:#746049;font-size:13px}
+.receipt{border-block:1px dashed #bc9e76;font-size:15px;margin:12px 0;padding-block:9px}
+.quote{font-size:17px;line-height:1.66;font-family:STSong,"Songti SC",serif;background:#eee1be;padding:10px 12px;border-left:3px solid #ad6b46}
+.archive{padding:0 12px}
+.record{width:100%;text-align:left;padding:10px 14px;margin-bottom:10px;color:var(--paper);background:#263654}
+.record small{color:#c9d7ef;margin-top:5px}
+details{padding:8px 0}
+summary{cursor:pointer;padding:5px 0;font-weight:750}
+.archive h2{font-size:22px;color:var(--sun);margin:16px 0 7px}
+.archive p{margin:0 0 16px;color:#cad8ed}
+#alert{position:fixed;top:0;left:0;width:100%;background:#9c3028;color:white;text-align:center;font-size:14px;z-index:8}
+@media(max-height:660px){.hero canvas{height:240px}.hero h1{font-size:23px}nav{padding-block:4px}.pane{padding:10px}.bar .row button{min-height:42px}.entry{padding-block:10px}.hud{padding-bottom:7px}.person .age{font-size:19px}.face{width:44px;height:44px}}
+
+.entry .follow{font-size:13px;color:#765339;margin-bottom:4px}
+.entry.memory{background:#f6e6c1;padding-inline:7px;border-left:4px solid #b57a3e}
+.chip.award{background:#f6d378;color:#7b3914}
+.picks{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.picks button{color:var(--ink);border:1px solid #937d56;font-size:14px;background:#fff9e6;flex:auto}
+.picks button.sel{background:#c7e9cc;border-color:#237555;color:#175249}
+.alloc{display:grid;grid-template-columns:60px 1fr 40px 42px;align-items:center;gap:8px;margin:12px 0}
+.alloc .track i{height:12px;background:#d9caae}.alloc .track .on{background:#1d756d}
+.alloc button{background:#fffdf0;color:#272947;font-size:19px;min-height:42px;padding:3px;border:1px solid #9a845b}
+.allocTitle{margin:16px 0 8px;font-weight:800}
+.draft button{padding:8px}
+.draft button.sel .benefit{color:#0b6048}
+.note{border-left:3px solid #b76a24;padding:7px 9px;background:#f7e5b9;font-size:14px;color:#66391d;margin-block:9px}
+.smallType{font-size:14px;color:#8d4b30}
+.yearbook .frame{margin:9px 0}.frame canvas{aspect-ratio:144/45;object-fit:cover}
+
+.bookbtn,.chapter{background:#244b72;color:#fff6db;border:1px solid #547da5;box-shadow:inset 5px 0 #172f51,inset 7px 0 #7996ac}
+.chapter{padding:20px;margin:14px 0;border-radius:3px;font-size:18px;line-height:1.8}
+.chapter span{color:#ffd163;font-size:14px}
+.chapter h2{margin:6px 0 10px;font-size:24px}
+.leaf{margin:15px 0;padding:12px 12px 12px 22px;background:linear-gradient(90deg,transparent 13px,#bd675483 13px 14px,transparent 14px),repeating-linear-gradient(#fff9e9 0 29px,#cbd9dd 29px 30px);line-height:30px;box-shadow:0 2px 4px #65431a23}
+.leaf b,.line b{color:#295177}
+.line{padding:12px 0;border-bottom:1px dashed #b4a784}
+@media(max-height:540px){.run{height:auto;min-height:100dvh}#log{flex:none;height:38vh}}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}.shelf button{font-size:14px;padding:8px 2px}.shelf .chosen{background:#18685d;box-shadow:inset 0 0 0 2px #84e6c4}.shelf .chosen:before{content:"✓ "} .chapter{margin:8px 0;padding:13px;font-size:17px}.chapter h2{font-size:19px}
+.entry.episode{border-left:3px solid #147065;padding-inline:9px;background:#e4eedc}
+.entry.episode .chip{background:#1e5158;color:white}
+.run nav button{padding:6px 8px}
+.hero canvas{height:clamp(205px,35svh,345px)}
+.intro{margin-block:10px}
+.bookbtn{padding:10px}
+.bookbtn small{color:#ddf3ff}
+</style></head><body><main id="app"></main><div id="alert" role="alert"></div>
+<script>(()=>{
+"use strict";
+// An original winter skyline. All coordinates are low-resolution pixels.
+function pen(canvas,w,h){
+  canvas.width=w; canvas.height=h;
+  const c=canvas.getContext('2d'),I=Math.round
+  function box(x,y,a,b,k){c.fillStyle=k;c.fillRect(I(x),I(y),I(a),I(b))}
+  function line(x,y,u,v,k,d=1){
+    const n=Math.ceil(Math.max(Math.abs(x-u),Math.abs(y-v)))||1
+    for(let i=0;i<=n;i++)box(x+(u-x)*i/n,y+(v-y)*i/n,d,d,k)
+  }
+  function disc(x,y,r,k){for(let i=-r;i<=r;i++){let a=I(Math.sqrt(r*r-i*i));box(x-a,y+i,2*a+1,1,k)}}
+  function glow(x,y,r,k){let f=c.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,k);f.addColorStop(1,'transparent');box(x-r,y-r,2*r,2*r,f)}
+  function star(x,y,k,r=2){box(x-r,y,r*2+1,1,k);box(x,y-r,1,r*2+1,k);box(x-1,y-1,3,3,k)}
+  return {box,line,disc,glow,star,c}
+}
+function parcel(p,x,y,s=1){
+ const {box,disc}=p, b=(a,h,w,t,k)=>box(x+a*s,y+h*s,w*s,t*s,k)
+ const ink='#441e34',yell='#ffcb52'
+ b(-8,-10,16,11,ink); b(-9,-13,18,5,ink);b(-7,-9,14,9,'#bb2634');b(-6,-8,10,7,'#ef4631')
+ b(-8,-12,16,3,'#fa5842'); b(-7,-12,13,1,'#ff9c65')
+ b(-2,-12,4,12,yell); b(1,-12,1,12,'#e4872e');b(-7,-9,14,1,'#802037')
+ for(let d of [-1,1]){let X=d<0?-7:1;b(X,-16,6,4,ink);b(X+1,-17,4,2,ink);b(X+1,-16,4,3,yell);b(X+2,-15,2,1,ink)}
+ b(-2,-15,4,3,'#ffb530'); b(-1,-15,2,2,'#fff4af')
+}
+function portrait(canvas,who){
+ const p=pen(canvas,36,36), {box:b,line:l,disc:d}=p
+ let hair=who==='foreman'?'#4f4357':'#362642', skin='#ffc292', dark='#1b1b35',cap=who==='foreman'?'#f79822':who==='kid'?'#4eaeaa':'#d93d3c'
+ b(0,0,36,36,'#394c79');d(17,19,17,'#607ba2')
+ b(5,30,26,6,dark);b(9,27,18,6,dark);b(7,31,22,5,cap);b(13,28,11,8,'#faf0c8')
+ b(8,12,21,15,dark);b(10,15,19,10,'#e89273');b(12,15,16,11,skin);b(14,26,12,2,skin)
+ b(6,16,5,7,dark);b(7,17,4,5,skin);b(8,19,2,2,'#ed8e70');b(10,13,3,6,hair);b(12,13,5,3,hair)
+ for(let x of [16,25]){b(x-1,16,4,1,hair);b(x,18,2,3,dark);b(x-2,22,3,1,'#f4856b')}
+ b(20,24,4,1,hair)
+ if(who==='foreman'){b(18,23,8,2,hair);b(21,24,2,1,skin);b(13,31,2,5,'#693944');b(22,31,2,5,'#693944')}
+ b(6,9,23,6,dark);b(8,5,18,6,dark);b(11,3,12,3,dark);b(7,9,21,5,cap);b(9,6,16,6,cap);b(12,4,11,3,cap)
+ b(8,8,5,3,'#ffffff48');b(5,12,27,3,dark);b(6,12,24,2,who==='foreman'?'#ffe255':'#fff8db')
+ if(who==='self'){
+   b(7,9,21,5,'#4266a4');b(9,6,16,6,'#4266a4');b(12,4,11,3,'#557ec1')
+   b(9,8,5,2,'#98b3d5');b(6,12,24,2,'#98b3d5')
+   b(7,30,22,6,'#386291');b(9,27,14,4,'#da6737');b(10,27,17,2,'#ffb347');b(11,31,4,5,'#ffc453')
+  }
+ if(who==='post'){d(10,4,3,'#fff9dd');b(8,27,7,3,'#fc6642');b(8,29,19,2,'#f14b33');b(10,29,4,7,'#a82436');parcel(p,28,39,.72)}
+ if(who==='kid'){b(15,27,10,4,'#e39434');b(18,29,3,7,'#ffd678')}
+}
+function paintScene(canvas,s,mode){
+ const first=mode==='intro', wide=canvas.clientWidth/canvas.clientHeight, slim=wide<1.02&&first
+ const H=slim?420:wide>2.1?220:336,W=Math.max(120,Math.round(H*wide))
+ const pen0=pen(canvas,W,H),{c,box:b,line:l,disc:d,glow,star}=pen0
+ let seed=717+(s?.kind||0)*103
+ function rand(m){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*m)}
+ const stage=first?18:s.p, complete=stage===100
+ const night=complete||s?.gen===2
+ const base=Math.round(H*(slim?.704:first?.77:wide>1.22?.84:.758)),tx=Math.round(W*(first?(slim?.72:.743):.58))
+ const floor=Math.min(15,Math.round(H*(slim?.37:first?.51:.46)/11)),tw=Math.min(117,Math.round(W*(first?(slim?.36:.203):.44)))
+ const top=base-floor*11, left=tx-Math.floor(tw/2), right=left+tw
+ let sx=Math.round(W*(first?(slim?.215:.47):.20)),sy=base-Math.round(H*(slim?.21:.305))
+ let sky=c.createLinearGradient(0,0,0,base)
+ ;(night?['#101735','#253366','#515494','#ab6f96','#eda389','#694e7c']:['#1b346d','#5266a6','#ad80b0','#fc9982','#ffce8c','#dc8580']).forEach((k,i)=>sky.addColorStop([0,.26,.46,.62,.8,1][i],k))
+ b(0,0,W,H,sky)
+ for(let i=0;i<W*H/920;i++){let x=rand(W),y=rand(sy);if(i%18===0)star(x,y,'#fff3bd',2);else b(x,y,1,1,['#ffffffaa','#ffb5a6','#fff1d680'][i%3])}
+ glow(sx,sy,Math.floor(H*.37),night?'#9bc8ff77':'#ffb151bb')
+ const sr=slim?17:first?25:17;d(sx,sy,sr,night?'#fff5cf':'#fffbbe')
+ if(night)d(sx+6,sy-5,sr-2,'#56538c')
+ for(let i=0;i<24;i++){
+   const x=rand(W+36)-18,y=sy+rand(95)-68,w=rand(75)+12
+   for(let j=0;j<5;j++)b(x+rand(w)-16,y+rand(7),8+rand(w/2),1+rand(3),night?'#c682a62e':y>sy-15?'#ffe5a488':'#ffb79a59')
+   b(x-6,y+6,w+3,1,night?'#b898d366':'#ffd2a2ad')
+ }
+ // distant apartment blocks
+ for(let layer=0;layer<3;layer++){
+   let x=-3
+   while(x<W){
+     let w=rand(12+layer*8)+6+layer*6,h=rand((base-sy)*.65)+Math.round((base-sy)*(.65-layer*.15)),y=base-h
+     let k=(night?['#6c5585','#454472','#293557']:['#bf7182','#835577','#41426b'])[layer]
+     b(x,y,w,h,k);b(x+3,y-3,w*.54,4,k)
+     if(rand(4)===0){b(x+5,y-10,1,8,k);b(x+5,y-10,1,1,'#ff9567')}
+     b(x,y,2,h,'#ffb27833');b(x+w-4,y,4,h,'#27245540')
+     for(let i=3;i<w-3;i+=4)for(let j=4;j<h;j+=6)if(rand(3))b(x+i,y+j,2,2,rand(s?.all?2:5)?'#322a5b55':rand(2)?'#ffcf80':'#ff9b64')
+     x+=w+rand(4)
+   }
+ }
+ function crane(x,y,a,long,ink,light,bright){
+   for(let j=y;j<base;j+=7){
+     l(x,j,x+6,j+7,ink);l(x+6,j,x,j+7,ink);b(x,j,7,1,light)
+   }
+   b(x,y,2,base-y,ink);b(x+6,y,2,base-y,ink);b(x,y,1,base-y,light)
+   let ux=Math.round(x-a),vx=x+long
+   l(ux+2,y,x+3,y-18,ink);l(x+3,y-18,vx-6,y,ink);l(x+3,y-18,x-15,y,ink)
+   b(x+2,y-19,3,20,ink);b(x+2,y-20,2,2,bright)
+   for(let i=ux;i<vx-3;i+=7){l(i,y+5,i+3,y,ink);l(i+3,y,i+6,y+5,light)}
+   b(ux,y,a+long,1,light);b(ux,y+5,a+long,2,ink);b(ux,y+5,a+long,1,light);b(vx-2,y,2,2,bright)
+   b(x-12,y+5,12,9,ink);b(x-11,y+6,8,5,'#394360');b(x-10,y+6,4,4,bright)
+   b(vx-14,y+6,13,8,ink);b(vx-12,y+6,4,7,light)
+   b(x-5,y+14,16,2,ink)
+ }
+ if(!complete) {
+   let cx=right-15, cy=top-(slim?24:37), a=Math.min(left+tw*.5,Math.round(tw*1.48))
+   crane(cx,cy,a,Math.min(39,W-cx-2),'#582e48','#ffc053','#fff4aa')
+   let hx=cx-a+12,hy=top+Math.max(6,Math.round((95-stage)*floor/24))
+   b(hx,cy+6,1,hy-cy-8,'#382b47');b(hx+2,cy+6,1,hy-cy-8,'#382b47')
+   b(hx-2,hy-3,6,4,'#5e3444');b(hx,hy,2,4,'#563440')
+   if(first){l(hx,hy+3,hx-8,hy+11,'#512542');l(hx+1,hy+3,hx+9,hy+11,'#512542');parcel(pen0,hx,hy+24,1)}
+ }
+ if(W>350&&!s?.all)crane(Math.round(W*.115),base-80,56,27,'#523750','#d68865','#ffbf60')
+ // Slabs and scaffolding, replaced one floor at a time.
+ const rows=Math.max(4,Math.min(11,4+Math.ceil(stage*.07))),roof=base-rows*floor, cols=Math.max(4,Math.floor(tw/13)),ww=tw/cols
+ for(let j=0;j<rows;j++){
+    let y=base-(j+1)*floor, finished=j+1<=Math.round(stage*.11)
+    b(left,y,tw,floor,finished?'#907074':'#292846')
+    b(left+tw*.72,y,tw*.28,floor,'#343152')
+    for(let i=0;i<cols;i++){
+       let x=left+i*ww,lit=complete&&(s.all?rand(4)>0:(i===cols-2&&j===1))
+       b(x,y,3,floor,i<cols*.7?'#b97765':'#634760')
+       b(x,y,1,floor,'#ffb175')
+       b(x+3,y+3,ww-4,floor-4,finished?lit?'#ffb84e':'#414669':'#3f3554')
+       if(finished){b(x+4,y+4,ww-7,2,lit?'#fff1a0':'#747394');b(x+ww/2+1,y+3,1,floor-4,'#52445b');b(x+2,y+floor-3,ww-2,2,'#56425f')}
+       else {if(rand(6)===0)b(x+4,y+floor-4,3,2,'#f59d63');b(x+3,y+3,ww-4,2,'#27233e')}
+    }
+    b(left-2,y,tw+4,3,'#55405b');b(left-2,y,tw*.73,1,'#f8ac76'); b(left+tw*.73,y,tw*.27,1,'#92667a')
+    if(!finished&&j>=rows-3){
+      b(left+tw*.46,y,tw*.54,floor,'#20777d9c')
+      for(let i=0;i<tw*.54;i+=6){let x=left+tw*.46+i;l(x,y,x+5,y+floor,'#24364f');b(x,y,1,floor,'#73a39b')}
+      b(left+tw*.46,y,tw*.54,1,'#a7bdd1')
+    }
+ }
+ for(let i=0;i<tw;i+=4)if(!complete)b(left+i,roof-2-rand(7),1,9,'#46304c')
+ b(left-2,roof-2,tw+4,2,'#ffefd1');b(left-1,roof,tw+2,1,'#a698b7')
+ if(!complete){
+   for(let i=0;i<4;i++){let x=left+tw*.70+4*i;b(x,roof-6,1,base-roof+6,'#252748');for(let j=roof;j<base;j+=5)b(x,j,4,1,'#ab6456')}
+   for(let i=0;i<8;i++)b(left+tw*.70+2,base-floor*2-i*2,8,1,'#fdaa49')
+ }
+ if(s?.lived){const x=left+ww+4, y=base-(1+Math.floor((rows-1)*s.floor/34))*floor+4;b(x,y,ww-5,floor-5,'#fff6b4');glow(x+4,y+3,12,'#ffda57cc');star(x+4,y-1,'#fffcc4')}
+ // Painted canvas banner and kerb
+ const bx=left+5,by=roof+4
+ if(tw>39){
+ b(bx-1,by+1,14,42,'#2c253b');b(bx,by,12,42,'#bf3937');b(bx,by,1,42,'#ff9052')
+ c.font='900 9px sans-serif';c.fillStyle='#fff4cb'
+ ;[...(complete?'欢迎回家':first?'保交楼':stage<30?'等你回家':'全力复工')].forEach((q,i)=>c.fillText(q,bx+1,by+10+i*10))
+ }
+ b(0,base-15,W,17,'#21334a')
+ for(let x=0;x<W;x+=15){b(x,base-14,14,13,'#235566');b(x+1,base-14,1,13,'#559098');b(x,base-14,15,1,'#c1c7d7')}
+ b(0,base,W,H-base,'#18213d');b(0,base,W,4,'#9a9db9');b(0,base,W,2,'#fff5ed')
+ for(let i=0;i<W/3;i++)b(rand(W),base+rand(H-base),rand(10)+1,1,rand(4)?'#364263':'#5b506b')
+ function tree(x,y,h,lit){
+  b(x-2,y-h+4,5,h,'#31223a')
+  for(let i=5;i<h;i++){
+    let w=Math.floor(i*.32+(i%10)*.44),t=y-h+i
+    b(x-w,t,w*2,1,'#102037');b(x-w+1,t,w,1,'#144359')
+    if(i%10<3)b(x-w,t,w*2,1,i%10?'#8797b9':'#d4e4f2')
+    if(lit&&i%4===0)for(let j=0;j<2;j++){let z=x-w+rand(w*2);b(z,t,2,2,['#f86244','#ffdb6e','#65ebce'][rand(3)])}
+  }
+  if(lit){glow(x,y-h+3,14,'#ffa32e');star(x,y-h+4,'#fff191',4)}
+ }
+ for(let i=0;i<5;i++)tree(rand(W*.32),base-3,22+rand(27),false)
+ tree(Math.round(W*.07),base-2,slim?43:64,true);tree(W-3,base,50,true)
+ // Sales hut with a light in its window
+ let hut=first?Math.round(W*.275):Math.max(15,left-56)
+ if(slim)hut=Math.round(W*.37)
+ b(hut,base-25,51,26,'#1f2340');b(hut+2,base-22,47,21,'#713743')
+ b(hut+5,base-18,25,14,'#f5a349');b(hut+5,base-17,25,4,'#ffdd8b')
+ for(let i=0;i<4;i++)b(hut+4+8*i,base-20,2,16,'#372740')
+ b(hut+33,base-20,13,20,'#241f38');b(hut+35,base-18,9,10,'#ed8150');b(hut+42,base-7,1,2,'#ffc35d')
+ b(hut-4,base-28,59,7,'#311e35');b(hut-4,base-28,59,2,'#fff3d5')
+ for(let i=0;i<10;i++){b(hut-4+i*6,base-26,4,4,'#bb4141');b(hut-3+i*6,base-22,2,2,i%2?'#ef4437':'#ffdc61')}
+ glow(hut+16,base-10,24,'#ff973447')
+ for(let x of [hut-8,right+7]){b(x,base-49,2,49,'#222039');b(x,base-50,11,2,'#222039');b(x+6,base-48,5,2,'#fff4ad');glow(x+8,base-45,16,'#ffac4fac')}
+ for(let x=hut-8;x>0;x--){let y=base-45+Math.floor(10*Math.sin((hut-8-x)/39));b(x,y,1,1,'#22213e');if(x%8===0){b(x,y+1,2,2,'#ffdd73');glow(x+1,y+1,5,'#ff70419f')}}
+ // passers-by
+ for(let x of [hut+54,hut+62]){b(x,base-11,5,12,'#10172f');b(x-1,base-14,6,5,'#261d35');b(x+1,base-12,4,3,'#f9bb8b');b(x-1,base-15,6,3,x===hut+54?'#ffb12e':'#d04c43');b(x-1,base-9,7,6,x===hut+54?'#df7931':'#446f9e');b(x+2,base-2,1,3,'#9795ae')}
+}
+function snow(cv){
+ const ctx=cv.getContext('2d'), motion=matchMedia('(prefers-reduced-motion: reduce)')
+ let last=-1000
+ function frame(t){
+   if(!cv.isConnected)return
+   requestAnimationFrame(frame)
+   let w=cv.clientWidth>>1,h=cv.clientHeight>>1
+   if(!w||!h||t-last<50||(motion.matches&&cv.width===w&&cv.height===h&&last>0))return
+   last=t
+   if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
+   ctx.clearRect(0,0,w,h)
+   for(let i=1;i<w*h/1450;i++){
+     let z=i%3+1,x=(i*173+t*.005*z+Math.sin(t*.0006+i)*5)%w,y=(i*433+t*.009*z)%h
+     ctx.fillStyle=['','#d1e6ff88','#fff9e7c9','#fff8ec'][z];ctx.fillRect(Math.floor(x),Math.floor(y),z===3?2:1,z===3?2:1)
+   }
+ }
+ requestAnimationFrame(frame)
+}
+
+// Four small woodcuts, drawn in the same 160 × 36 grid.
+function vignette(w){
+ const colors=['#f6c272','#faaf83','#98ebcd','#ff86af']
+ const ink=colors[w],lit=w===3?'#54eae3':'#fff0c7'
+ let shapes=''
+ for(let i=0;i<26;i++)shapes+='<rect x="'+(i*43%157)+'" y="'+(i*13%25)+'" width="1" height="1" fill="'+lit+'"/>'
+ for(let i=0;i<16;i++){
+  const h=(i*7%13)+5+(w===3?6:0)
+  shapes+='<path fill="#354668" d="M'+i*10+' 36v-'+h+'h9v'+h+'z"/><path fill="'+ink+'" d="M'+(i*10+2)+' '+(38-h)+'h2v2h-2z"/>'
+ }
+ const mark=[
+ '<path d="M68 29V8h10l3 2 3-2h10v21H84l-3 2-3-2z" fill="#3e6991"/><path d="M81 10v20M71 15h7m6 0h7M71 20h7m6 0h7" stroke="'+lit+'"/>',
+ '<path d="M75 5l-8 4-6 16 6 2 4-9-1 14h22l-1-14 4 9 6-2-6-16-9-4z" fill="'+ink+'"/><path d="M75 5l6 10 5-10m-5 10v17m3-10h5" stroke="#472c45" fill="none"/>',
+ '<path d="M64 8Q60 34 91 23Z" fill="'+lit+'"/><path d="M75 22l-5 12h13l-6-12 6-13m-3 0h6" fill="none" stroke="'+ink+'" stroke-width="2"/><circle cx="112" cy="9" r="5" fill="'+ink+'"/>',
+ '<path d="M53 5h55v24H53z" fill="#251f42" stroke="'+ink+'"/><text x="57" y="23" fill="'+lit+'" font-size="19" font-family="monospace" font-weight="bold">2077</text>'
+ ]
+ return '<svg aria-hidden="true" viewBox="0 0 160 36" style="display:block;background:#15203e;width:100%;border-radius:5px;margin:9px 0">'+shapes+mark[w]+'</svg>'
+}
+
+;
+// Six miniature 144 x 62 pixel prints. No fonts, remote images or external resources.
+function printScene(cv,id){
+ const p=pen(cv,144,62),{box:b,disc:d,line:l,star:s,glow,c}=p
+ let seed=3931
+ function rnd(n){seed=seed*16807%2147483647;return Math.floor(seed/2147483647*n)}
+ const ink='#241e39',wood='#9f5041',red='#e55744',gold='#ffb843',cream='#fff1b2',teal='#51b6a6',light='#ffcc89'
+ const block=(x,y,w,h,k)=>{b(x,y,w,h,ink);b(x+1,y+1,w-2,h-2,k)}
+ function person(x,y,h,coat,hat=false){
+  const f=Math.round(h*.36),top=y-h
+  b(x-5,y-7,4,8,ink);b(x+1,y-7,4,8,ink)
+  block(x-6,top+f,12,h-f-5,coat);b(x-4,top+f+1,2,h-f-8,'#fff3b333')
+  d(x,top+5,6,ink);b(x-4,top+5,9,6,'#efa06a');b(x-3,top+5,8,5,'#ffd392');b(x+2,top+6,1,2,ink)
+  b(x-4,top+4,2,4,ink);b(x-6,top+10,12,2,cream)
+  if(hat){b(x-5,top+1,11,4,red);b(x-6,top+4,13,2,cream);b(x-2,top-1,4,3,red)}
+ }
+ const window=(x,y,w,h)=>{block(x,y,w,h,'#fc9666');b(x+2,y+1,w-4,h*.6,cream);b(x+w/2,y,1,h,ink);b(x,y+5,w,1,ink)}
+ function skyline(dusk=false){
+  const grad=c.createLinearGradient(0,0,0,45)
+  grad.addColorStop(0,dusk?'#2d335f':'#0b2852');grad.addColorStop(1,dusk?'#fa9166':'#5286a8');b(0,0,144,50,grad)
+  for(let i=0;i<60;i++)b(rnd(144),rnd(35),1,1,'#ffefbe91')
+  d(115,15,8,cream);glow(115,15,25,'#ffeea16b')
+  for(let x=0;x<144;){let w=6+rnd(11),y=22+rnd(17);b(x,y,w,45-y,dusk?'#724067':'#273853')
+   for(let a=x+2;a<x+w-1;a+=4)for(let z=y+2;z<44;z+=5)if(rnd(3))b(a,z,2,2,rnd(2)?light:'#ca7a65')
+   x+=w+1}
+  b(0,44,144,18,ink)
+ }
+ if(id==='chalk'){
+  skyline(true)
+  b(0,0,85,51,'#48324a')
+  for(let y=0;y<51;y+=6)for(let x=-6*(y%12>0);x<84;x+=13)b(x,y,12,5,['#994e4b','#b8644e','#9c5855'][rnd(3)])
+  b(0,50,144,12,'#864757');b(0,49,144,2,'#f7b377')
+  for(let y=5;y<49;y+=4)b(46,y,y%8===1?6:3,1,'#ffe3a4')
+  b(40,22,25,1,cream);b(43,25,19,1,cream)
+  person(62,49,25,teal,true);b(57,48,3,3,red);b(64,48,3,3,red)
+  person(80,51,36,'#37496e');l(77,31,69,22,ink,4);l(77,31,69,22,light,2);b(66,22,5,1,cream)
+  for(let x=5;x<35;x+=5){b(x,39+rnd(8),2,9,'#234740');d(x,39+rnd(7),2,gold)}
+  for(let i=0;i<3;i++)b(98+i*13,53+rnd(7),12,1,'#ed8969')
+ }else if(id==='market'){
+  skyline()
+  b(0,40,144,22,'#713840');b(0,40,144,2,light)
+  for(let i=0;i<38;i++)b(rnd(144),43+rnd(19),rnd(22),1,'#251d3955')
+  for(let x=0;x<144;x++){let y=4+Math.round(6*Math.sin(x/48));b(x,y,1,1,ink);if(x%12===0){b(x,y,1,4,ink);d(x,y+5,2,x%24?gold:red);glow(x,y+5,8,'#ffd1518c')}}
+  block(42,23,56,28,'#a93732');b(44,25,52,22,'#da5940');b(44,25,52,2,'#ffa55a')
+  d(58,36,11,ink);d(58,36,9,'#54334b')
+  for(let x=51;x<=66;x+=3)b(x,31,1,11,'#be7758')
+  block(72,29,22,8,gold);for(let x=74;x<92;x+=3)b(x,31,1,2,ink);b(86,30,1,6,cream)
+  d(77,42,3,ink);d(89,42,3,ink);d(77,41,2,light);d(89,41,2,light)
+  l(90,23,108,4,ink,2);l(90,23,108,4,cream);s(108,4,cream)
+  for(const x of [15,25,112,123]){let y=37+rnd(7);block(x,y,8,12,teal);b(x+2,y+2,4,3,'#ceeecc')}
+ }else if(id==='soup'){
+  b(0,0,144,62,'#894841');for(let x=0;x<144;x+=11)b(x,0,2,62,'#562e38')
+  block(12,-4,57,41,'#364775');b(40,0,3,36,ink);b(12,15,56,2,ink)
+  for(let i=0;i<26;i++)b(15+rnd(50),rnd(33),1,1,cream)
+  b(0,37,144,25,'#b96845');b(0,38,144,2,light)
+  b(102,0,1,13,ink);d(102,14,8,red);b(90,14,25,4,red);b(92,18,21,2,cream);glow(102,21,46,'#ffb641aa')
+  for(const [x,y,r] of [[44,42,14],[84,37,22]]){
+   for(let i=0;i<r*.62;i++)b(x-r+i,y+i,2*r-i*2,2,ink)
+   for(let i=0;i<r*.53;i++)b(x-r+i+2,y+i,2*r-i*2-4,2,'#80b8ca')
+   b(x-r,y,2*r,3,cream);b(x-r+3,y-1,2*r-6,2,'#fffbdc')
+   for(let j=0;j<3;j++)for(let i=0;i<13;i++)b(x-7+j*7+2*Math.sin(i*.6),y-3-i,2,1,'#fffddda6')
+  }
+  block(111,33,15,17,teal);b(113,37,11,6,cream);l(103,57,131,47,ink);l(108,58,135,48,ink)
+ }else if(id==='studio'){
+  b(0,0,144,62,'#46334b');block(29,-3,108,60,'#b03b3e')
+  for(let x=30;x<136;x+=9)b(x,0,4,54,'#871e393b')
+  b(0,55,144,7,'#764047');b(0,55,144,1,light)
+  for(let x=36;x<132;x+=8)d(x,4,1,light)
+  person(74,54,36,'#345b80');person(92,54,33,teal)
+  b(90,37,7,11,cream);b(91,41,4,3,'#d28855')
+  for(const x of [10,25,40])l(25,31,x,59,ink,2)
+  block(8,17,34,19,'#4b4355');block(12,14,10,5,light);d(30,26,7,ink);d(30,26,5,'#60899c');d(30,26,3,ink)
+  s(18,15,cream,5);glow(18,15,24,'#ffec92d6')
+  for(let y=35;y<50;y+=4){d(126-rnd(6),y,4,'#24605c');d(125-rnd(6),y,2,gold)}
+  block(116,48,12,9,wood)
+ }else if(id==='cat'){
+  skyline();block(0,0,39,55,wood);window(5,6,29,23);b(0,0,42,3,cream)
+  b(0,45,144,17,'#744453');b(0,46,144,2,'#db7a55')
+  for(let x=0;x<140;x+=7)b(x,52+rnd(8),9,1,'#563049')
+  d(81,39,14,ink);d(81,39,12,gold);l(86,46,103,45,ink,6);l(86,46,103,45,'#e28739',4)
+  for(let i=0;i<9;i++){b(55+i*.3,17+i,1+i,1,ink);b(79-i*1.2,17+i,1+i,1,ink)}
+  d(67,33,14,ink);d(67,33,12,gold);b(58,31,3,4,ink);b(70,31,3,4,ink);b(64,36,3,2,wood)
+  for(let j=0;j<3;j++)b(61+j*5,22,2,5,wood)
+  b(59,43,18,3,red);d(66,46,2,cream);b(36,49,25,7,cream);b(48,50,4,3,red)
+  for(let i=0;i<3;i++){let x=105+i*12,y=51-i*3;d(x,y,2,red);for(let j=0;j<3;j++)b(x-3+j*2,y-4,1,2,red)}
+ }else{
+  skyline();b(0,36,144,26,'#1f4f74')
+  for(let i=0;i<100;i++)b(rnd(144),37+rnd(25),rnd(10),1,rnd(4)?'#7999ae':'#eeaa6c')
+  block(11,11,82,25,teal);b(13,13,78,3,cream);b(12,28,80,4,'#ee9541')
+  for(let i=0;i<6;i++)window(15+i*13,17,11,10)
+  d(25,35,5,ink);d(79,35,5,ink);d(25,35,2,light);d(79,35,2,light)
+  b(90,29,3,3,cream);glow(92,29,19,'#ffdd87bb')
+  for(let i=0;i<9;i++){b(96+i,45+i,32-i*2,1,cream);b(111-i,35+i,i+1,1,'#f5a866')}
+  for(let i=0;i<22;i++){let x=rnd(144),y=rnd(43);l(x,y,x-2,y+4,'#c3eeff77')}
+ }
+ for(let i=0;i<210;i++)b(rnd(144),rnd(62),1,1,'#ffeab513')
+}
+
+;
+function sprite(canvas,k){
+ const p=pen(canvas,24,24),{box:b,line:l,disc:d,star:s}=p
+ const ink='#262541',gold='#f8a831',sun='#ffdc62',red='#dd4942',sea='#3cacaa',ice='#a2e7ec',blue='#4579ac',paper='#fff2c9'
+ const block=(x,y,w,h,c)=>{b(x,y,w,h,ink);b(x+1,y+1,w-2,h-2,c)}
+ if(k==='gift')return parcel(p,12,20,1)
+ if(k==='crane'){
+  block(6,5,6,17,gold);for(let y=10;y<20;y+=4)l(7,y,10,y+3,ink)
+  l(3,7,8,1,ink);l(8,1,20,7,ink);block(1,6,22,4,sun);block(3,19,12,4,gold)
+  b(18,9,1,7,ink);block(15,15,8,5,red);block(6,7,7,6,sea);b(9,8,2,2,paper)
+ }else if(k==='store'){
+  block(3,9,18,13,gold);block(5,12,6,10,'#985040');block(12,12,7,6,sea);b(13,13,2,3,ice)
+  block(4,3,16,4,red);block(1,6,22,5,paper)
+  for(let i=2;i<21;i+=6){b(i,7,3,4,red);b(i+1,7,2,1,'#ff8562')}
+ }else if(k==='bike'){
+  for(const x of [5,18]){d(x,17,4,ink);d(x,17,2,paper);d(x,17,1,blue)}
+  l(6,17,10,10,red,2);l(7,10,15,10,ink,2);l(16,8,12,16,red,2)
+  l(15,7,18,17,ink,2);b(13,5,5,2,ink);block(2,4,10,8,gold);b(6,5,2,4,paper);b(7,16,6,2,sea)
+ }else if(k==='key'){
+  l(5,19,14,10,ink,5);l(5,19,14,10,gold,3);b(4,17,5,3,ink);b(4,18,3,2,sun)
+  b(4,20,5,2,ink);b(4,17,2,4,gold);d(16,8,7,ink);d(16,8,6,gold);d(16,7,5,sun);d(16,7,3,ink);d(16,7,2,paper);s(21,3,paper,2)
+ }else if(k==='seal'){
+  d(12,6,5,ink);d(12,6,4,red);b(10,4,3,1,paper);block(9,9,7,7,red);block(3,14,19,6,red);b(4,20,17,2,ink);b(6,15,13,1,'#ff9483')
+ }else if(k==='team'){
+  for(const [x,y,c] of [[16,6,red],[8,10,sea]]){block(x-6,y+4,12,8,c);block(x-5,y-3,10,9,'#ffbc84');block(x-6,y-5,12,5,c);b(x+1,y+1,1,2,ink);b(x-2,y+1,1,2,ink);b(x-6,y-2,13,1,sun)}
+ }else if(k==='book'){
+  for(let i=0;i<2;i++){block(1+i*10,5,12,16,red);block(2+i*10,3,10,16,paper);for(let j=0;j<3;j++)b(4+i*10,7+j*3,6,1,blue)}
+ }else{
+  block(3,3,15,19,blue);block(6,1,15,19,paper);b(8,4,8,2,red);b(8,8,10,1,ink);b(8,11,7,1,ink);b(8,14,5,1,ink);d(17,16,4,red);d(17,16,2,sun)
+ }
+}
+
+;
+// Each talent has a formative incident and an echo much later. Skill, ties, spirit.
+const talents=[
+ ['动手派','拆开过的，多半能装回去',[3,0,0],'你修好了楼下的投币摇摇车。它现在不投钱也摇。','你退休后给街坊修电器，不收钱，只收别人用不上的螺丝。铁皮饼干盒终于装满了。'],
+ ['自来熟','等车也能交到朋友',[0,3,0],'学校让填紧急联系人，你写了整条街的店名。','同学聚会结束，你帮两桌人拍了合影。回去的路上才知道，另一桌是隔壁学校的。'],
+ ['野草命','倒霉过后，缓得快',[0,0,3],'校运会你摔了一跤，爬起来发现别人的接力棒也掉了。你顺手替他送到了终点。','你办了场失败经验交流会。头一年没人来。第二年你有了第一个能讲的例子。'],
+ ['认得小字','习惯看纸张的背面',[2,0,1],'你在零食包装最底下找到一句「集齐可换」。一查，厂子去年倒了。','老年大学请你教大家看合同。第一堂课，大家合力退了老年大学的课。'],
+ ['过耳不忘','连多年以前的门铃都记得',[2,1,0],'你在楼道闭上眼睛，就知道是哪家人回来了。五楼那把钥匙要拧两次。','拆迁前你录下了老街的叫卖声。外地有人来信，想单买第七分钟。他说那是他爸。'],
+ ['猫缘','总有小动物认得你',[0,1,2],'你在外套口袋里找到一只睡着的小猫。它比你先上完了两节数学课。','你在窗台放了一只空纸箱。每年冬天，都会有一张新的脸从里面冒出来。'],
+ ['嘴硬心软','总会多留一副碗筷',[0,2,1],'你说再也不理同桌，第二天还是给他带了根剥好皮的火腿肠。','你订了一人份的年夜饭，照例带回家两双筷子。楼上那位没等你去喊就下来了。'],
+ ['镜头感','擅长把普通日子留下来',[1,0,2],'你第一次用相机，拍了二十七张快要消失的彩虹。洗出来全是手指。','你办了个很小的影展，名字叫《走到一半回头看》。门票是说出一张照片的拍摄地点。'],
+ ['偏要试试','老惦记着那条没人走的路',[1,0,2],'你顺着一辆公交车坐到终点。司机请你吃了半个西瓜，又把你载了回来。','你报名了一个从没去过的地方的旅行团。出发那天全团就你一个，导游决定开自己的车。'],
+ ['算盘珠子','小数点很难逃过你的眼睛',[2,1,0],'你花了一个下午算明白，校门口的五毛钱抽奖，唯一能抽到自行车的人是老板。','你在旧账本上找到了第一笔给家里的汇款。纸边写着一行小字，「这孩子自己够花吗」。'],
+ ['反向锦鲤','运气怪得连自己都害怕',[0,0,3],'全校停水那天你恰好忘了带水杯。班主任发了瓶装水，你拧开，中了再来一瓶。','广场抽奖，主持人念到你的号码。你跑得比当年校运会还快。这回总算只是两桶油。'],
+ ['方向感差','走错路的地方，通常有故事',[0,2,1],'郊游时你带着班长走丢了。你们找到一座废弃的露天电影院，把电影票根分了一人一半。','你跟着导航去参加老年徒步赛，阴差阳错走到了婚宴。新娘真的认出了你。'],
+ ['闲不住','手上总有两三件活儿',[2,0,1],'你给全班的水杯都缝了提绳。班主任没收了你的针线盒，放学时请你帮忙补一下裤脚。','你给退休生活排了一张课程表。半个月后决定，还是上班的时候清闲。'],
+ ['人间树洞','别人容易跟你说真话',[0,3,0],'你替同学保守了十七个秘密。最重大的一件，是校长其实戴着假发。','老朋友告诉你一件藏了五十年的秘密。原来当年那封没人署名的信，是写给你的。'],
+ ['小小发明家','脑子里住着一间作坊',[3,0,0],'你给课桌装了个放学铃。试运行第一天，全班提前了七分钟冲去食堂。','你用旧风扇造了一台自动翻书机。它已经把那本书看了三遍，你还停在第一页。'],
+ ['天生捧场','哪怕只有一个观众也会鼓掌',[0,2,1],'学校文艺汇演，你在台下使劲鼓掌。台上忘词的同学重新唱了起来。','社区剧团谢幕时，演员们突然向观众席鞠了一躬。报幕员念了你的名字，说你一场都没落下。']
+]
+// Occupation, affinity, first shift, two alternate turns, late echo.
+const trades=[
+ ['夜班面点师',0,'你进了面包房，第一次知道城市的早晨是从凌晨两点开始的。','你烤出了一炉长得像拖鞋的面包。附近的大学生专程来买，非要一对。','连着七年，你在打烊前把最后两个面包便宜卖给同一个学生。今年他来买了一整个蛋糕，说终于毕业了。','有人来找你学手艺。你教他的第一件事，是怎么把面包切成一样大的两半。'],
+ ['小城放映员',2,'你揽下流动放映的活，骑着三轮车把一块白布运到村口。','银幕被风吹翻，电影映在整面山崖上。山羊从男女主角中间慢吞吞地走了过去。','一位老人每晚都来，散场才肯走。后来你才知道，片尾那首歌是他爱人年轻时唱的。','放最后一场电影那天，村里人把一盏盏手电筒举了起来。你也成了一回银幕上的人。'],
+ ['水电工',0,'你开始跟师傅跑工地。第一次领到安全帽，你用油性笔把名字写在里面。','你听出水管墙里有个东西。凿开一看，是上届工人忘在里面的收音机。','整条街只有你敢去老楼修那盏声控灯。修好以后，深夜的跺脚声终于消失了。','你把万用表交给徒弟。他用的那支油性笔，跟你头一天上班时的一样。'],
+ ['夜班出租车司机',1,'你开始开夜班车。遇到的第一个乘客也是司机，刚把自己的车送去大修。','夜里有个年轻人要你绕城开一圈。他在后座练了十九遍「我愿意」。','你接到一个去医院的单子。半年后又接到同一户，这次后排多了一个抱在怀里的小客人。','交车那天你又沿着城市开了一圈。过去那些招手就停的地方，已经长满了树。'],
+ ['小区保安',1,'你成了小区保安，学会看一眼遛狗绳，就知道谁家的人晚回来了。','小区评选最受欢迎住户。你得了第二，第一是一只从来不交物业费的狗。','你给忘记回家那条路的老人画了一张地图。每个转弯处都画了一种他爱吃的水果。','有人把你值过的岗亭收拾成了借书亭。第一本书是你当年的交接班日记。'],
+ ['婚礼摄影师',0,'你开始跟拍婚礼。师傅说，每场要留一张照片给后厨。','新郎的奶奶抢到了捧花。你拍下她笑得露出一颗金牙的样子，那成了今年最受欢迎的一张照片。','有对新人拿不出全款，用一年的豆浆油条抵了尾款。你没想到自己真能连吃一年。','两个白发苍苍的人来补拍婚纱照。你翻出他们当年的底片，连站的位置也没换。'],
+ ['宠物店店员',2,'你在宠物店上班。你花了一个月记住每条狗的名字，它们三天就记住了你的饭盒。','你试着教一只八哥说「欢迎光临」。它学会了隔壁修鞋铺的电钻声。','一只走失很久的狗在店门口认出了主人。它兴奋到把你也一起扑倒了。','你手上留着一枚很浅的牙印。后来那只猫的孙子也在同一个位置轻轻咬了一下。'],
+ ['账房学徒',0,'你在一家旧货行做账。第一次盘点，账面上比仓库多出一艘船。','清点旧货时你找到了那艘船的船票。原来前任会计不知道该把一段蜜月旅行记在哪一栏。','有个客人坚持买回他多年前卖掉的挂钟。你替他抹去了零头，他说钟里还藏着一枚戒指。','旧货行关门那天，你写完最后一笔账。掌柜在最下面另添一行，「欠你一句谢谢」。'],
+ ['社区厨师',1,'你去了社区食堂，第一次掌勺，把一锅冬瓜做出了南瓜味。','一位老人尝了你的红烧肉，说像他妈妈做的。等你笑出来，他又补了一句，「她可不会做饭」。','停气那天你支起一口大锅。附近三栋楼的人端着碗下来了，连吵了十年的邻居也排在一起。','你留下的最后一份菜谱只有一句话，「星期三少放盐，唱戏的来吃饭」。'],
+ ['快递员',2,'你开始送快递，能从一串脚步声听出收件人住在几楼。','一个常年让你放门口的人第一次开了门。他想请你给新装的门铃按个开张。','你把一箱海水送进内陆小镇。签收的老人趴在泡沫箱上闻了很久。','最后一趟派件，一个年轻快递员帮你搬上了楼。你发现那栋楼终于装了电梯。'],
+ ['花店伙计',1,'你开始在花店帮忙。每周一，你要从清晨的货车上卸下半个春天。','有人退了一束玫瑰，说已经用不上了。第二天他来订了婚礼用花。','总有人买走店里打蔫的花。你跟着去了一次，才发现街角有个免费的植物诊所。','你把店里的种子分给邻居。第二年春天，沿着一排阳台就能找到你家。'],
+ ['修车师傅',0,'你在桥下学修自行车。师傅说这活儿好，客人总是愁眉苦脸推着来，笑着骑回去。','你把旧车铃串在一起。每次有人推开店门，就有十几种声音跟他打招呼。','你帮一个小孩拆掉辅助轮。他骑出去三十米又跑回来，非要亲你一口。','那年风特别大。你关门时，门前已经有七八个人自发帮你撑住了雨棚。']
+]
+const roots=[
+ ['渡口','出生那晚最后一班轮渡迟了二十分钟。家里人说船长在等你。','轮渡停航。老船长把一枚生锈的船票夹送给了你。'],
+ ['县城的电影院楼上','你学会说的第一句话是「本片到此结束」。','老电影院拆了。你在新商场的扶梯上，认出了当年卖瓜子的阿姨。'],
+ ['矿区家属院','你睡着时，邻居们打麻将都改用手势。','家属院门口的石狮子搬进了博物馆。你在它屁股上找到了自己刻的歪字。'],
+ ['海边的小镇','晾衣绳上半边是你的小衣服，半边是墨鱼干。','你回老家晒被子。收进来一闻，还是小时候那股海水味。'],
+ ['菜市场后巷','你的小名是卖鱼的叔叔起的。你后来一直没敢问原因。','你回去买鱼，叔叔喊出你的小名。整排摊位的人都回了头。'],
+ ['机修厂宿舍','家里没有摇篮，外公用四个轴承给你做了一辆小车。','老厂变成了公园，外公做的那辆小车居然被放进了厂史展览。'],
+ ['山里的邮电所','你出生那天电话线断了。全村人跑到山顶，替你喊了一遍名字。','山里通了高铁。你坐了三分钟，就穿过了小时候得走上半天的那座山。'],
+ ['城郊的出租屋','房东送来一篮鸡蛋，顺手把你添进门框上的身高表。','你路过那间出租屋，门框上还留着你的名字。它上面又多了十几个小孩。']
+]
+const kids=[
+ '你不肯午睡，替幼儿园看了两年的门。','你把一枚硬币埋进花盆。过了几天，真的长出了一颗葱。','你在儿童画比赛上拿了三等奖。黄色的太阳旁边写着一行字，「这是个煎蛋」。','你把练习册交给废品站，换回一根冰棍。','你蹲在蚂蚁窝前看了一下午搬家。天黑了，蚂蚁还没搬完。','你问老师，蜗牛背着的房子算不算学区房。','你在操场捡到了十块钱。失主来认领时，竟然是昨天的你。','你第一次在别人家过夜。半夜想家，偷偷拨通了自家的电话。','运动会那天你替班里保管了二十副眼镜。你第一次知道世界有那么多种糊法。','你发现班主任也会在校门口买烤肠。从那以后，你没那么怕她了。','你得了一个奖状。家里没有相框，贴在水表箱上刚好。','你让全班在校服背上签了字。洗过一次，只剩下数学老师的红笔。'
+]
+const odds=[
+ ['你买了一只会报时的电子表。每天凌晨三点，它坚持说现在是下午好。',2],
+ ['公交车坐过了站。你走了三公里回去，买到一辈子吃过最好吃的一只烤地瓜。',2],
+ ['房东把房租涨了两百。你在脑子里跟他吵了三天，见面只说了句「再便宜点呢」。',-2],
+ ['一阵大雨过后，你替整条街捞回七个垃圾桶。社区给你发了一条毛巾。',1],
+ ['同学找你借钱。你找他借得更多。从此你俩再也没为钱伤过感情。',1],
+ ['你去参加免费体检，发现免费的部分是称体重。',-2],
+ ['夜市摆摊三天，你赚了七块二。统计时忘记算折叠凳的钱。',0],
+ ['突然停电。有人在楼下吹口琴，你听完了一整首才想起冰箱里的雪糕。',2],
+ ['你误入一场高规格会议。因为一直没说话，被安排写会议纪要。',0],
+ ['你给陌生人指了路。晚上刷到一条寻路视频，评论区都在骂那个指路的。',-1],
+ ['你在一家店点了碗面，老板说你前几年留的钱还有结余。你一点也想不起来。',2],
+ ['楼下有个人连续半年偷你种的香菜。你种了一排长得很像的芹菜，他再没来过。',0],
+ ['你在旧书里发现一张有奖发票。兑奖截止日期是昨天。',-2],
+ ['你花一周学会了游泳。第一次游到池子对面，两位陌生人替你鼓掌。',2],
+ ['街道运动会缺人。你作为唯一的参赛选手，打破了本街道的撑杆跳纪录。',1],
+ ['你被一条骗子短信提醒，想起自己真有一张存折。里面还剩二十三块。',2],
+ ['你在理发店睡着了。醒来收获了三年来最贵的一次教训。',-2],
+ ['一户人家每年都给你寄新年贺卡。地址写错了十年，今年第一次写对你的名字。',1],
+ ['你和人合租一块菜地，分到的第一根黄瓜被路过的小孩举走了。',-2],
+ ['你拍下月亮发到网上，第二天它被用作十五个小区的实景图。',0],
+ ['赶上裁员。你的工位只用了半小时就收干净，门口那只狗追了你两条街。',-2],
+ ['你把旧大衣送去干洗，取回来时，口袋里多了一只叠得很小的纸鹤。',2],
+ ['电梯困住四个人。救援赶到时，你们已经约好下一次打麻将的时间。',1],
+ ['你第一次去看海上日出，雾太大。旁边卖早点的给你画了个鸡蛋黄。',2]
+]
+
+;
+// Early and late moments of each connection are kept together.
+const bonds=[
+ ['下班路上总有人跟你争最后一个烧饼。有一天你买了两个。','你们结了婚。婚礼的回礼是一人一个烧饼，原来那家店忙到凌晨。','老伴开始把烧饼掰成小块，挑最酥的那几块搁在你碗底。'],
+ ['你跟一个陌生人合撑了一把伞。到家时，两个人各湿了半边。','你们一起过了几个春天。分开时只剩那把伞没分好，后来留在了公交站。','有次下雨你又经过那个站。那里有一个免费借伞的架子，落款是很熟悉的名字。'],
+ ['你在医院陪邻居守了一宿。天亮时，两个人的手机都没电了。','邻居成了你最好的朋友。你们约好老了就住对门，谁先起床，谁就多煮一把面。','你们没住成对门，倒是天天一起打电话煮面。谁也不肯先挂。'],
+ ['你搬了三次家，跟着你走的只有一台缝纫机。你很喜欢一个人住。','你给自己做了件极其招摇的花衬衫，第一次穿出去，被问了七次链接。','有人问你，一个人吃饭会不会冷清。你正忙着剥螃蟹，没空回答。'],
+ ['半夜有人敲门，问你愿不愿意临时照看一只兔子。说好只养三天。','第三千天，你给兔子拍了证件照。原主人终于回来，你俩一起带它去公园晒太阳。','你还是习惯把胡萝卜的头尾留在案板上。后来你把这件事讲给了新搬来的小朋友听。'],
+ ['你参加了一次相亲，发现对方是小时候借走你半块橡皮的同桌。','领证那天，对方郑重其事地还了你一整盒橡皮，声称利息已结清。','你们翻出几十年前的班级通讯录。两个电话号码早就停机了，人还坐在旁边。'],
+ ['一个孩子请你教他修玩具。第二天他带来了一整支坏掉的恐龙军队。','你每周六在社区摆一张小桌子，替孩子们修玩具。摊位名叫恐龙医院。','一个年轻人带着孩子来找你。他从背包里掏出一只缠着胶布的恐龙。']
+]
+const forks=[
+ ['同一个周日，桥头饭店楼上是老同学阿盛的婚礼，楼下是第一次业主会。蓝皮簿只有一本。',[
+ ['上楼记礼簿','阿盛让你记礼。你把「舅舅」写了三遍。他凑过来说，没错，三个都来了。','礼簿里那粒红纸屑，抠下来，底下的蓝格子还跟新的一样。',1,'蓝皮礼簿'],
+ ['下楼抄名册','你抄了房号和电话。1801 的桂姨问你叫什么。你刚张嘴，她说，算了，1802。','名册上换了四回号码的桂姨，始终排在你上一行。',1,'蓝皮名册','group']]],
+ ['附近的小店要转让，老板问你想不想接。',[
+ ['盘下店面','你用积蓄盘下一间小铺。第一天的营业额来自一个问路的人，买了瓶水。','有人千里迢迢来找你的小店，说当年在这里等到了一个重要的电话。',0,'头一张收据'],
+ ['背包远行','你拿钱去坐了一趟慢车，终点站正下着雪。','隔了许多年，你收到沿途寄给自己的那张明信片。上面写着，「还在等吗？」',2,'盖了七次戳的明信片']]],
+ ['工地围挡被大风掀翻了。你刚好路过。',[
+ ['留下来帮忙','你给来加固铁皮的人递工具。一个师傅把手上的一沓旧图纸交给你保管。','按那沓旧图纸的比例，有人做出了一套巴掌大的 1802。厨房有光，冰箱能开。',0,'折成八块的户型图','plan'],
+ ['拍下这一刻','你拍下围挡背后的野花。照片被登在本地报纸上，标题叫《春天总会来》。','报纸停刊前请你挑一张照片。你要了那张没裁过的，旁边还有个在跳皮筋的孩子。',2,'一张旧报纸']]],
+ ['周末空出来了。你的手机里刚好有两条招募消息。',[
+ ['学一门手艺','你在夜校学会了给书装订。练手用的是整整一年的催款通知。','你在书脊上烫了一行金字，《我的第一套房》。图书馆向你要了一本。',0,'一本精装催款单'],
+ ['去教人识字','你在夜校教人写名字。最年长的学生想先学一个「爱」字。','你收到一封七页长的信。第一页只有一个爱字，后面全是那位学生的故事。',1,'七页家书']]],
+ ['你在旧货市场认出了一件小时候的东西。',[
+ ['买下旧录音机','你捡到一盘没贴标签的磁带。按下播放键，竟有人在喊你回家吃饭。','你终于听完了那盘磁带。最后一分钟，小时候的你在很远的地方喊「来了」。',2,'一盘磁带'],
+ ['买下木马','你扛着掉漆的木马走了三条街。坐上去一试，它还跟从前一样吱吱响。','借过木马的那些孩子长大了，凑钱替它换了两条全新的木头腿。',0,'一枚木马上的铜钉']]],
+ ['老楼里的人吃过晚饭，总在楼下坐一阵。有人给你留了个位置。',[
+ ['加入乐队','你学会了吹口琴。整整两个月邻居们都在猜你吹的是哪一首。','临散场前，最后一排有个小孩吹错了音。你听出了自己写的第一支曲子。',2,'一把小口琴'],
+ ['跟人学下棋','下棋的老人让了你两个车。你坚持到了第六分钟。','多年后你又坐回树下。这回轮到你把两个车收进口袋里。',1,'一颗缺角的棋子']]]
+]
+const news=[
+ '楼盘更名为「平安里·二期」。你上网查了一下，没找到一期。',
+ '工地门口贴出新公告，宣布旧公告继续有效。',
+ '楼盘复工的消息上了热搜。你点进去，发现是同名的电视剧。',
+ '你问客服什么时候交房。客服打字打了很久，最后发来一句「哥，我也买了」。',
+ '楼盘又换了一家物业。上家物业留给他们一把大门钥匙，大门还没装。',
+ '你路过售楼处。崭新的沙盘上，只有你家那扇窗落了一只真苍蝇。',
+ '业主群里有人贴出卫星照片。四年了，变化最大的是旁边那个西瓜摊。',
+ '楼下开了一家「等你交房」面馆。老顾客可以把剩下的面寄存在店里，老板说他等得起。',
+ '有人在售楼处拍婚纱照。新郎说，这里最能证明他俩经得起时间考验。',
+ '你的门牌号提前寄到了。你把它贴在租来的冰箱上。这是家里第一件付清全款的东西。'
+]
+const wins=[
+ '你终于领到了 1802 的钥匙。搬进去的第一个晚上，没装窗帘，全家最先到的是月亮。',
+ '一群邻居在楼下验收。你拎着一袋橘子坐电梯上了十八楼。门开了，这一回走廊是真的。',
+ '那张交接单寄来时，你正准备搬家。搬家师傅说头一次见人把目的地从地图收藏夹里翻出来。'
+]
+const losses=[
+ '售楼处改成了老年活动室。楼没交，你先在这里办了张年卡。',
+ '楼下的梧桐已经长到七楼。你在照片上比了一下，从树梢到家，还差十一层。',
+ '你跟工地看门人约好交房那天喝一杯。后来他的儿子也来守门，说那瓶酒还存着。'
+]
+const obituary=[
+ '你在午睡中走完了一生。床头那只闹钟，还是按明天的时间定的。',
+ '你这一生到这里结束了。最后一次出门，你记得给路边的花浇了点水。',
+ '你的故事到这里停了。有人在抽屉里找到一封写给明天的信。信纸还是空白的。',
+ '你离开的那天，窗子开着。楼下有人刚刚煎好第一锅饺子。',
+ '这是你留在日历上的最后一天。有人把你的名字写在一棵小树旁。'
+]
+// Small memories change one detail of the next life. They never act as cash.
+const echoes={
+ '蓝皮礼簿':['班里收书费，你给三个同名的同学编了号。写到第三个，忽然想笑。',1],
+ '蓝皮名册':['老师叫你点名。你差点念出一串房号。',1],
+ '头一张收据':['你从储蓄罐里倒出一张褪色的收据。购买人是个陌生人，字却跟你写的一模一样。',0],
+ '盖了七次戳的明信片':['你反复梦见一列穿过雪地的慢车。生日那天，一张盖了七次戳的明信片追上了你。',2],
+ '折成八块的户型图':['老师教画平面图。你闭着眼画出一间从没去过的房子，窗台上还特意留了种葱的地方。',0],
+ '一张旧报纸':['你找剪报做手工，看见一张工地开满野花的照片。右下角明明还该有个跳皮筋的孩子。',2],
+ '一本精装催款单':['手工课装订的第一本书，你顺手把封面写成《我的第一套房》。老师觉得你懂事得有点早。',0],
+ '七页家书':['你梦见有人把「爱」字写得很大很大。醒来发现枕头旁有几张信纸，数了数，正好七张。',1],
+ '一盘磁带':['你听见远处有人喊你回家吃饭。你想也没想就应了。可那人喊的，明明是另一个名字。',2],
+ '一枚木马上的铜钉':['你在公园看见一匹刚漆好的木马。摸了一下马鞍背面，果然还缺着一颗铜钉。',0],
+ '一把小口琴':['音乐课上你吹出一段没人教过的调子。最后一个音，你熟练地吹错了。',2],
+ '一颗缺角的棋子':['你蹲在棋摊边。老人刚要让你两个车，你脱口而出，「上回轮到我让您了。」',1]
+}
+
+
+;
+// Local life generator. A stable draw per year and purpose lets a choice change
+// its own consequences without re-rolling unrelated events or earlier years.
+const meters=['手艺','人缘','心气']
+const clamp=(n,a=0,b=10)=>Math.min(b,Math.max(n,a))
+const indices=a=>a.map((_,i)=>i)
+function chance(seed,age,what){
+ let n=(seed+Math.imul(age+3,0x7f4a7c15))|0
+ for(const c of what)n=Math.imul(n^c.charCodeAt(0),0x01000193)
+ n=Math.imul(n^(n>>>16),0x21f0aaad)
+ n=Math.imul(n^(n>>>15),0x735a2d97)
+ return ((n^(n>>>15))>>>0)/4294967296
+}
+const roll=(g,key)=>chance(g.seed,g.age,key)
+const pick=(g,arr,key)=>arr[Math.floor(roll(g,key)*arr.length)]
+const sorted=(g,items,key)=>items.map((i,k)=>[i,roll(g,key+k)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0])
+const up=(idx,value=1)=>meters.map((_,i)=>idx===i?value:0)
+const offer=(seed,keep=null)=>[...(keep==null?[]:[keep]),...sorted({seed,age:0},indices(talents).filter(i=>i!==keep),'draw')].slice(0,6)
+function freePoints(seed,pair){
+ const p=[0,0,0]
+ for(let i=0;i<6;i++){
+  const options=[0,1,2].filter(j=>p[j]+1+pair.reduce((v,k)=>v+talents[k][2][j],0)<10)
+  p[options[Math.floor(chance(seed,0,'point'+i)*options.length)]]++
+ }
+ return p
+}
+// A cohort is fixed at birth. Only a relevant first job opens its invitation.
+function invitation(era,job){
+ if(era<.32)return [0,3,4,8,9].includes(job)?3:0
+ if(era<.64)return [1,2,5,7,9,11].includes(job)?2:0
+ if(era<.92)return [0,3,4,7,8,10,11].includes(job)?1:0
+ return 0
+}
+function birth({seed,pair,points,manual},doc){
+ const era=chance(seed,0,'era'),world=0
+ const g={world,era,seed,pair,points,manual,round:doc.count+1,age:0,position:0,done:false,pending:null,cards:[],bag:{},fired:{},earned:[],lessons:[],past:doc.lessons.slice(),known:doc.badges.slice(),previous:doc.album[0]?.profile.item||null,
+ stats:points.map((v,i)=>1+v+pair.reduce((n,k)=>n+talents[k][2][i],0)),debt:null,repay:0,proof:false,gift:null,home:false,out:false,publicGood:false,item:'',job:null,bond:null,partner:false,child:'',duty:0,route:'',club:false,plan:false,pet:false}
+ g.nick=pick(g,['阿川','小周','阿黎','小安','冬冬','阿南','小夏','小满','小余','丁丁','小齐','平平','阿宁','小程','秋秋','小九','阿飞','小贺','小林','阿岚','小云','阿明'],'name')
+ g.root=pick(g,indices(roots),'birth')
+ g.place=roots[g.root][0]
+ g.initial=g.stats.slice()
+ write(g,'born',(era<.32?'2037 年，你出生在雾港的':'你出生在')+g.place+'，小名叫'+g.nick+'。'+roots[g.root][1])
+ return g
+}
+function write(g,id,text,delta=[],type='',other={}){
+ const old=g.stats.slice()
+ g.stats=g.stats.map((v,i)=>clamp(v+(delta[i]||0)))
+ g.bag[id]=g.age
+ const card={id,age:g.age,text,type,stats:g.stats.slice(),diff:g.stats.map((v,i)=>v-old[i]),debt:g.debt,home:g.home,out:g.out,job:trades[g.job]?.[0]||'',...other}
+ g.cards.push(card);g.position=g.cards.length
+ return card
+}
+const did=(g,k)=>g.bag[k]!==undefined
+const since=(g,k)=>did(g,k)?g.age-g.bag[k]:-1
+function learn(g,k,card){
+ if(g.lessons.includes(k)||g.past.includes(k))return
+ g.lessons.push(k);card.clue=k
+}
+function accolade(g,card,label){
+ if(g.known.includes(label)||g.earned.includes(label))return
+ g.earned.push(label)
+ ;(card.medals??=[]).push(label)
+}
+function conclude(g){
+ const card=g.cards.at(-1)
+ if(g.home&&!g.debt)accolade(g,card,'一觉睡到自然醒')
+ if(g.out)accolade(g,card,'谢绝领奖')
+ if(g.publicGood)accolade(g,card,'万户亮灯')
+ if(g.partner&&g.child&&did(g,'grown'))accolade(g,card,'门框上的刻度')
+ if(g.job===9&&g.age>=65&&!g.home&&!g.out)accolade(g,card,'送遍全城，等一把钥匙')
+ if(g.stats.every(v=>v>=8))accolade(g,card,'样样拿得出手')
+ if(g.pet&&did(g,'secondCat'))accolade(g,card,'猫也有户口了')
+ if(did(g,'filmReturn'))accolade(g,card,'银幕上的故乡')
+}
+function endProfile(g){
+ const {nick,place,gift,age:end,pair,item,debt,home,out,publicGood,repay,child,partner,earned,lessons,route}=g
+ return {nick,place,gift,end,pair,item,debt,home,out,publicGood,repay,child,partner,earned,lessons,route,work:trades[g.job][0]}
+}
+// A first childhood spark, then a second chance only if the later context fits.
+const talentContext=[
+ g=>g.stats[0]>=6,g=>g.club||g.partner,g=>g.stats[2]<=6||g.repay>=12,g=>g.proof||g.past.length,
+ g=>g.root===1||did(g,'roots'),g=>g.pet||g.bond===4,g=>g.bond!=null,g=>g.job===5||g.item==='一张旧报纸',
+ g=>did(g,'trip')||g.job===3,g=>g.repay>0,g=>g.gift!=null,g=>g.root===0||did(g,'trip'),
+ g=>g.stats[0]>=6,g=>g.stats[1]>=6,g=>g.plan||g.stats[0]>=7,g=>g.job===1||g.item==='一把小口琴'||g.stats[1]>=7
+]
+function talentYear(g){
+ for(const i of g.pair){
+  const stage=g.fired[i]||0,age=g.age
+  if(stage===2)continue
+  if(!stage){
+   if(age<6||age>16||age<15&&roll(g,'spark'+i)>.22)continue
+  }else if(age<52||!talentContext[i](g)||roll(g,'echo'+i)>.11)continue
+  const [name,,bonus,young,old]=talents[i]
+  g.fired[i]=stage+1
+  const stat=bonus.indexOf(Math.max(...bonus))
+  write(g,'gifted'+i+'_'+stage,stage?old:young,up(stat),name,{talent:i})
+  break
+ }
+}
+function prompt(g,kind,ids,ask,options,auto){
+ g.pending={kind,ids,ask,options,auto,age:g.age}
+}
+function returnOffer(g){
+ prompt(g,'exit',[],'邻居找到了联名退回条款。现在签字，余债和产权一并退回。',['签字退回','留下等房'],roll(g,'decision')<.72?0:1)
+}
+function resolveChoice(g,which){
+ const p=g.pending
+ if(!p||![0,1].includes(which))throw Error('这次选择已经落定')
+ g.pending=null
+ if(['origin','window','classroom','passkey'].includes(p.kind))storyPick(g,p,which)
+ else if(p.kind==='sunday')sunday(g,which)
+ else if(p.kind==='exit'){
+  if(which===0)settle(g,true)
+  else write(g,'declined','你把笔传给了后面的人。回去路上有点后悔，走到那栋楼下，又仰头数了一遍窗户。',up(2),'再等一等')
+ }else if(p.kind==='job'){
+  g.job=p.ids[which]
+  g.world=invitation(g.era,g.job)
+  const t=trades[g.job]
+  write(g,'job',t[2]+['','下班常路过老澡堂，老邵托你有空替个班。','沿河的水塔在招人，帮忙守夜或教孩子认星。','夜班收工，大家都去码头那间通宵食堂。'][g.world],up(t[1]),'第一份工',{fork:0})
+ }else{
+  const path=forks[p.ids[0]], [name,intro,late,stat,item,special]=path[1][which]
+  if(p.ids[0]===0)g.thread=which?'list':'gift'
+  g.item=item;g.late=late;g.turn=name
+  if(special==='group')g.club=true
+  if(special==='plan')g.plan=true
+  const c=write(g,'souvenir',path[0]+' '+intro,up(stat,2),name,{item,fork:1})
+  if(special==='group')learn(g,'联名名册',c)
+  if(special==='plan')learn(g,'图纸暗记',c)
+  if(name==='去教人识字'&&g.stats[1]>=7&&!g.out){
+   g.club=true
+   const d=write(g,'names','第一堂课收上来十七张练字纸。你认出了十七个名字，都在那张领奖合照背后。',up(1),'同年 · 原来是邻居')
+   learn(g,'联名名册',d)
+  }
+ }
+ conclude(g)
+ if(g.world)storyYear(g)
+}
+function annualWork(g){
+ const ordered=sorted(g,indices(trades),'hire')
+ const focus=g.stats.indexOf(Math.max(...g.stats))
+ const fav=ordered.find(i=>trades[i][1]===focus),alt=ordered.find(i=>trades[i][1]!==focus)
+ prompt(g,'job',[fav,alt],'两处都愿意收你。第一份工作，想试哪个？',[trades[fav][0],trades[alt][0]],roll(g,'trade')<.72?0:1)
+}
+function memento(g){
+ const eligible=indices(forks).filter(i=>i!==0||!g.out).filter(i=>i!==2||!g.home&&!g.out)
+ const weights=eligible.map(i=>[i,1+(i===0&&g.stats[1]>=6?2:0)+(i===2&&g.stats[0]>=6?2:0)+(i===4&&g.previous?1:0)])
+ const id=weighted(weights,roll(g,'fork')),path=forks[id]
+ prompt(g,'memory',[id],path[0],path[1].map(x=>x[0]),roll(g,'path')<.5?0:1)
+}
+function weighted(entries,r){
+ let t=r*entries.reduce((v,e)=>v+e[1],0)
+ for(const e of entries){t-=e[1];if(t<0)return e[0]}
+ return entries.at(-1)[0]
+}
+function award(g){
+ g.gift=g.age;g.debt=36
+ const place=pick(g,['单位的年会','超市开业庆典','广场的抽奖摊','路过的房产展','城里最后一届购物节','街道纳凉晚会','元宵灯会'],'fair')
+ write(g,'gift','你在'+place+'抽中许老板的大礼包。主持人让全场为你鼓掌。',up(2,-2),'特等奖',{gift:true})
+ // The drawer is a fact about this package, not a generic bonus for playing twice.
+ if(g.past.includes('箱底复写联')){
+  g.proof=true
+  write(g,'copy','掌声还没停，你的手已经伸进箱底。签收单垫了复写纸，这回你留下了一联。',up(2),'同年 · 手比脑子快',{trace:'箱底复写联'})
+ }else if(g.pair.includes(3)||g.pair.includes(9)||g.job===7){
+  const c=write(g,'lateCopy','你读到一行小字，债务转让须有两联。台上已经叫到下一位，箱底只剩一块蓝色的印子。',up(0),'同年 · 一式两联')
+  learn(g,'箱底复写联',c)
+ }else if(g.stats[1]>=8){
+  g.club=true
+  const c=write(g,'chorus','你随口问了一句「还有谁中了」。底下举起六只手，有一个就是刚才给你颁奖的人。',up(1),'同年 · 中奖互助群')
+  learn(g,'联名名册',c)
+ }
+}
+const bills=['你把几年挤出来的结余全汇给了债主。收款提示音比发工资那声还响。','你攒了好几年，又把积蓄换成一张回单。','你把回单夹进那只红色礼盒里。它倒是越来越沉了。','柜员问你还要存折吗。你说要，手机上划走的钱实在太像没发生过。','你练习了整晚的签名。还款单上白纸黑字，总得有一样东西是漂亮的。','你按下确认还款，手机问你是否需要截图分享。你坐着想了很久，该分享给谁呢。','你去柜台办还款，职员把「中奖人」叫成了「债务人」。想了一下，好像也没叫错。']
+function pay(g){
+ const n=clamp(Math.floor((g.stats[0]+g.stats[2])/3+roll(g,'amount')*4),2,8)
+ g.repay+=n;g.debt-=n;g.duty++
+ const bill=pick(g,indices(bills).filter(i=>!did(g,'receipt'+i)),'bill')
+ g.bag['receipt'+bill]=g.age
+ write(g,'paid'+g.duty,receiptText(g,bills[bill]),up(2,-1),'还债',{paid:n})
+ if(!g.proof&&!g.lessons.includes('箱底复写联')&&((g.duty===1&&roll(g,'paperclue')<.15)||(g.duty===2&&(roll(g,'paperclue')<.42||g.stats[0]>=9)))){
+  const c=write(g,'clue','柜员把回单翻过来。背面那层蓝印你太眼熟了，跟领奖纸箱底下的一模一样。原来签收那天就该留一联。',up(0),'同年 · 蓝印子')
+  learn(g,'箱底复写联',c)
+ }
+}
+function settle(g,back){
+ const amount=g.debt
+ g.out=back;g.debt=0;g.route=back?'collective':'record'
+ write(g,'settled',back?'大家找齐了同一批领奖人。联名册和退回条款一起递进了窗口。你退回产权，所有余债一笔注销。回程的公交车上，你把楼盘的置顶取消了。':'账目查清了。复写联上的债务人还写着原公司的名字。柜员给你开出结清和免责回执，房子的权利还在。',up(2,2),back?'彻底退回':'余债结清',{waived:amount})
+}
+
+;
+// These events belong to this town. An event can introduce a new person,
+// change the eligible pool for later years or lead to an immediate consequence.
+function buildingVisit(g){
+ write(g,'visit','暴雨过后，售楼处的地板鼓起来了。看门人正拿一只脸盆接水。你蹲下来搭了把手。',up(0),'漏雨的售楼处')
+ let c
+ if(g.job===2||g.plan||g.stats[0]>=9){
+  g.plan=true
+  c=write(g,'valve','你拧了总阀，水表还在转。跟着水管找到墙后，那里贴着一张没人见过的管线图，右下角标着 1802。',up(0),'同年 · 墙后的图纸')
+  learn(g,'图纸暗记',c)
+ }else if(g.stats[1]>=8||g.club){
+  g.club=true
+  c=write(g,'basin','你借来了整条街的脸盆。还盆那天才发现，十个盆底写了八个不同的房号。大伙儿头一回坐到一张桌边。',up(1),'同年 · 认门')
+  learn(g,'联名名册',c)
+ }else{
+  g.pet=true
+  write(g,'wetCat','盆里突然掉下来一只湿透的猫。你跟它对视半天，先把这个无家可归的家伙领回去了。',up(2,2),'同年 · 房子没来，猫来了')
+ }
+}
+function room(g){
+ if(g.plan&&g.club){
+  write(g,'handover','你拿着图纸挨家挨户找人签字。班组认出了图上的阀门，愿意先把这一栋的管线接通。',up(1),'联合验收')
+ }
+ g.home=true
+ const handover=write(g,'moved',pick(g,wins,'housewarming'),up(2,2),'交房入住')
+ if(g.plan&&g.club&&!g.past.includes('总表编号')&&(g.past.includes('图纸暗记')||g.past.includes('联名名册'))){
+  handover.text+=' 凭着上辈子的印象，你多看了眼总表编号。隔壁几栋竟然也用这一个。'
+  learn(g,'总表编号',handover)
+ }
+ if(g.pet)write(g,'firstTenant','你终于有了自己的房间。猫先选了朝南的那间，你没敢跟它争。',up(2),'同年 · 第一位住户')
+}
+function gathering(g){
+ g.club=true
+ const t=g.past.includes('联名名册')?'你凭记忆找到了上辈子那个签名歪歪扭扭的人。他还不认识你，却从柜顶摸出了一摞回执。':'你发起了一场旧物交换会。来的人竟有一半带着同款的红盒子，大家笑了好久才把盒盖打开。'
+ const c=write(g,'club',t,up(1),'同一批中奖人')
+ learn(g,'联名名册',c)
+}
+function projection(g){
+ write(g,'cinema','夜里，工棚外头一堵白墙正空着。你问看门人，能不能借这面墙一个钟头。',up(1),'一场露天电影')
+ if(g.job===1||g.pair.includes(15)||g.stats[1]>=9){
+  write(g,'oldFilm','你借到一卷城市旧影像。一个工友指着画面喊，那是他没拆以前的家。',up(2),'同年 · 放慢一点')
+ }else{
+  write(g,'whiteWall','借来的投影仪坏了。你跟孩子们用手影演了一晚上，最后一个节目是兔子吃掉了大楼。',up(2),'同年 · 临时节目')
+ }
+}
+function jobStory(g){
+ const t=trades[g.job]
+ write(g,'shift',t[roll(g,'side')<.5?3:4],up(t[1]),t[0])
+ if(g.job===6||g.pair.includes(5))g.pet=true
+ if(g.job===7&&g.gift&&!g.proof&&!g.lessons.includes('箱底复写联')){
+  const c=write(g,'paper','旧货行收进来一台旧复印机。你看到没取走的那半张纸，上面还有颁奖那天的日期。',up(0),'同年 · 没人取的副本')
+  learn(g,'箱底复写联',c)
+ }
+}
+function annualPool(g){
+ const {age:y,stats:[skill,ties,hope],gift,debt}=g
+ const open=gift!==null&&!g.home&&!g.out,elapsed=open?y-gift:-1
+ const choices=[]
+ // Deadlines, openings with lasting consequences, and everyday incidents.
+ function event(id,ok,weight,run,priority=1){
+  if(ok&&weight>0)choices.push({id,weight,run,priority})
+ }
+ const one=(id,ok,w,run,level)=>event(id,ok&&!did(g,id),w,run,level)
+ const must=(id,ok,run)=>event(id,ok,1,run,3)
+ const heading=(id,ok,w,fn)=>one(id,ok,w,fn,2)
+ must('award',!gift&&y>=34,()=>award(g))
+ must('work',g.job===null&&y===21,()=>annualWork(g))
+ must('memory',!g.item&&y>=45,()=>memento(g))
+ must('prior',g.previous&&y===14&&!did(g,'trace'),()=>remember(g))
+ must('epilogue',g.item&&!did(g,'late')&&y===62,()=>recall(g))
+ if(choices.length)return choices
+ if(y>=66){
+  const risk=y>=101?1:Math.min(.8,.009*Math.exp((y-66)/9.7)*(1.3-hope*.056))
+  if(roll(g,'winter')<risk){
+   must('end',true,()=>{g.done=true;write(g,'end',pick(g,obituary,'last'),[],'这一生')})
+   return choices
+  }
+ }
+ if(y>=22&&!gift)event('gift',true,4+(y-22)*2,()=>award(g),2)
+ event('work',y>=18&&g.job===null,22,()=>annualWork(g),2)
+ event('memory',!!gift&&!g.item&&y>=gift+1,9+(y-gift),()=>memento(g),2)
+ heading('trace',g.previous&&y>=6,15,()=>remember(g))
+ heading('late',!!g.item&&since(g,'souvenir')>=13,7,()=>recall(g))
+ heading('bond',g.job!==null&&y>=19&&y<=42,2+ties*.57,()=>{
+  const weights=[2+ties,4,6,Math.max(1,10-ties),g.pair.includes(5)?8:4,2+ties,5]
+  g.bond=weighted(indices(bonds).map(i=>[i,weights[i]]),roll(g,'friend'))
+  write(g,'bond',bonds[g.bond][0],up(1),'相遇')
+ })
+ heading('closer',since(g,'bond')>=(g.bond===4?9:4),12,()=>{
+  g.partner=[0,5].includes(g.bond)
+  write(g,'closer',bonds[g.bond][1],up(2,g.bond===1?-1:1),g.partner?'成家':'几年后')
+ })
+ heading('baby',g.partner&&y<=44&&since(g,'closer')>=1,3,()=>{
+  g.child=pick(g,['杉杉','麦子','阿圆','豆豆','星星','团团'],'kidname')
+  write(g,'baby','你有了一个'+pick(g,['女儿','儿子'],'kid')+'，取名叫'+g.child+'。你用一整卷胶片拍下了五分钟里几乎没有变化的睡脸。',up(2,2),'添丁')
+ })
+ heading('grown',g.child&&since(g,'baby')>=20,13,()=>write(g,'grown',g.child+'搬走那天，你在门框上找到一排身高线。最高那条旁边写着「终于能替你换灯泡了」。',up(2),'孩子长大了'))
+ heading('bondLate',since(g,'closer')>=22&&y>=58,9,()=>write(g,'bondLate',bonds[g.bond][2],up(1)))
+ heading('shift',since(g,'job')>=3&&y<55,7,()=>jobStory(g))
+ heading('retire',g.job!==null&&y>=58,4,()=>write(g,'retire',trades[g.job][5],up(1),'最后一班'))
+ heading('roots',y>=39,1.3,()=>write(g,'roots',roots[g.root][2],up(2),'老家'))
+ if(gift){
+  const eligiblePay=debt>0&&g.duty<3&&y-gift>=5&&(!g.duty||since(g,'paid'+g.duty)>=6)&&y<70
+  event('pay',eligiblePay,10+skill,()=>pay(g),2)
+  heading('visit',open&&elapsed>=2&&elapsed<=17,3,()=>buildingVisit(g))
+  heading('club',!g.club&&!g.out&&y-gift>2&&y-gift<23&&(ties>=7||g.past.includes('联名名册')),g.past.includes('联名名册')?2.2:1,()=>gathering(g))
+  heading('survey',open&&elapsed<19&&!g.plan&&(g.past.includes('图纸暗记')||g.job===2||skill>=7),g.past.includes('图纸暗记')?4:g.job===2?5:1.6,()=>{
+   g.plan=true
+   const c=write(g,'survey','你学着把蓝图反过来读，才看清右下角的三角记号。它标的那扇门，一直被人当成一堵墙。',up(0),'图纸里的门')
+   learn(g,'图纸暗记',c)
+  })
+  one('settled',g.proof&&g.duty>=1&&debt>0&&y-gift<32&&(skill>=6||g.plan||g.pair.includes(3)),1.1+(g.plan?2:0)+(g.pair.includes(3)?2:0),()=>settle(g,false))
+  event('returns',!did(g,'declined')&&(g.proof||g.past.includes('联名名册'))&&g.duty>=1&&debt>0&&open&&g.club&&elapsed<=26,2.8,()=>returnOffer(g))
+  one('moved',open&&elapsed>=5&&elapsed<=37,(g.plan ? .85:0)+(g.club ? .6:0)+(g.plan&&g.club?1.5:0)+.42,()=>room(g))
+  one('all',g.past.includes('总表编号')&&g.club&&g.plan&&g.home&&g.debt===0&&since(g,'moved')>=2&&since(g,'moved')<=15,2.6,()=>{
+   g.publicGood=true
+   write(g,'all','你报出了那串早就背下来的总表编号。邻居拿图，师傅带人，你们用旧回单追回了停在账上的施工款。最后一栋楼交钥匙那天，十七个群一起改名叫「今晚谁家有梯子」。',up(2,2),'整片楼交付')
+  })
+  one('cinema',open&&elapsed<16,.9+(g.job===1?12:0),()=>projection(g))
+  one('filmReturn',since(g,'oldFilm')>5,9,()=>{
+   write(g,'filmReturn','当年那位工友把旧胶片逐格放大。巷子第二个路口，有人正朝镜头招手。「是我妈。你看，她还没看见我。」',up(2),'后来 · 那卷胶片')
+  })
+  one('basinClub',since(g,'basin')>5,4,()=>write(g,'basinClub','工地的雨停了很久。盆底那几户还在一起吃饭，饭钱就扔进最旧的那只盆。',up(1),'后来 · 还盆'))
+  one('waiting',open&&y>=64,5,()=>write(g,'waiting',pick(g,losses,'latehouse'),[],'等房的人'))
+  event('news',open&&elapsed>=1&&y<62&&(g.notices||0)<3&&(!did(g,'headline')||since(g,'headline')>=4),5,()=>{
+   const n=pick(g,indices(news).filter(i=>!did(g,'press'+i)),'gazette')
+   g.notices=(g.notices||0)+1;g.bag['press'+n]=y
+   write(g,'headline',news[n],[],'1802 室')
+  })
+ }
+ one('feed',!g.pet&&y>=15&&y<=60,g.pair.includes(5)?5:.3,()=>{
+  g.pet=true
+  write(g,'feed','你在车棚里放了一碗清水。一只猫从后轮旁边探出头，先看你，再看碗。第二天它带了行李。',up(2),'同住人')
+ })
+ one('secondCat',g.pet&&y>28,1.6,()=>write(g,'secondCat','那只猫又带回来一只猫。你拿纸板给它们做了两扇小门，门牌写着 1802 甲和 1802 乙。',up(1),'加盖一层'))
+ one('trip',y>=23&&y<66,.6+(g.pair.includes(8)?5:0),()=>write(g,'trip','你去海边打了三天短工，第四天才想起来看海。老板说别走了，明天早上他也想一起去。',up(2,2),'出发'))
+ one('lateKid',g.child&&y>74,5,()=>write(g,'lateKid',g.child+'送了你一部大字手机。你的第一条消息是问，小时候那张身高表还要不要。',up(2)))
+ one('years',y>72,4,()=>write(g,'years',pick(g,['你把这辈子存下来的塑料袋全摊开。最底下那只印着「迎接新世纪」。','你决定把自己记得的事情都写下来。写完第一本，还没写到十岁。','一个年轻人问你，时间怎么才算没白过。你把他领到树荫下，先教他挑西瓜。'],'senior'),up(2)))
+ const calm=()=>{}
+ // A quiet year is simulated but does not pad the diary.
+ event('pass',true,y<18?17:40,calm,2)
+ event('ordinary',true,35,calm)
+ const unused=indices(y<18?kids:odds).filter(i=>!did(g,(y<18?'kid':'odd')+i)).filter(i=>{
+  if(y<18)return i===0?y<=6:y>=7||[1,2,4,5,7].includes(i)
+  if(i===2&&g.home)return false
+  return !odds[i][0].startsWith('赶上裁员')||(g.job!==null&&y<55)
+ })
+ event('daily',unused.length&&y>=4&&(!did(g,'daily')||since(g,'daily')>=2)&&((g.small||0)<9||y<18),y<18?35:10,()=>{
+  const k=pick(g,unused,'extra')
+  g.bag.daily=y
+  if(y<18)write(g,'kid'+k,kids[k],up(pick(g,[0,1,2],'effect')))
+  else{
+   const [text,stat]=odds[k]
+   g.small=(g.small||0)+1
+   write(g,'odd'+k,text,up(Math.abs(stat),stat<0?-1:1))
+  }
+ })
+ return choices
+}
+function remember(g){
+ const [text,i]=echoes[g.previous]
+ write(g,'trace',text,up(i),'似曾相识',{trace:g.previous})
+}
+function recall(g){write(g,'late',g.late,up(2),'后来 · '+g.item)}
+function tick(g){
+ if(g.done||g.pending)throw Error('这一年还没结束')
+ g.age++
+ talentYear(g)
+ const candidates=annualPool(g)
+ for(const level of [3,2,1]){
+  const group=candidates.filter(c=>c.priority===level)
+  if(!group.length)continue
+  const choice=weighted(group.map(c=>[c,c.weight]),roll(g,'annual'+level))
+  if(choice.id==='pass')continue
+  choice.run();break
+ }
+ if(g.cards.at(-1).age===g.age)conclude(g)
+ if(g.thread&&!g.done&&!g.pending)visitBook(g)
+ if(g.world&&!g.pending&&!g.done)storyYear(g)
+}
+function advance(g,fast=false){
+ const from=g.cards.length
+ for(let i=0;i<130;i++){
+  if(g.pending){
+   if(g.manual&&!fast)return
+   resolveChoice(g,g.pending.auto)
+  }else tick(g)
+  if(g.done||(!fast&&!g.pending&&g.cards.length>from))return
+ }
+ throw Error('年表异常')
+}
+
+// Keep the original annual draw and debt schedule. The book only records scenes.
+function receiptText(g,base){
+ if(!g.thread)return base
+ const list=g.thread==='list'
+ if(g.duty===1)return g.home?'你在自家窗台上按下还款键。这回倒知道钱花在哪儿了。':
+ list?'第一次还款。你在名册里自己的名字后面画了个勾。桂姨问，勾了就能住吗？':'第一次还款。你照着礼簿写了一行，收礼人填了许老板。'
+ if(g.duty===2)return list?'你还了钱，顺手把回单拍给桂姨。她回了一张菜价表。放大看，背面才是她的回单。':
+ '又还了一笔。你翻到礼簿末页，想算算这些钱够摆多少桌。算到第三家涨价，算了。'
+ return (g.age>=60?'你戴上老花镜，':'你借了把尺，')+'把三张回单的日期排齐。'+(g.home?'在搬家那年下头，轻轻划了一道。':'最右边留了一格，等填入住日期。')
+}
+function didThisYear(g){return g.cards.at(-1).age===g.age&&g.age<54}
+function visitBook(g){
+ const list=g.thread==='list',years=since(g,'souvenir')
+ if(!did(g,'sunday')&&g.age>=40&&years>=6&&!didThisYear(g)&&(g.duty||g.age>=52)){
+  const auto=list?(g.stats[1]>=7||g.home?1:0):([0,8].includes(g.job)&&!g.out?0:1)
+  prompt(g,'sunday',[],list?
+   '桥头饭店留了桌。桂姨却约在同一天去复查，名册上的人都等你回话。':
+   (roll(g,'split')<.5?'阿盛离婚那晚，你陪他在桥头吃面到打烊。隔了几年，':'好几年没联系。')+'阿盛来电，桥头饭店周日肯借灶，要不要搭伙卖面？',
+   list?['陪桂姨去医院','替大家张罗饭']:['合开周日面馆','只约一碗面'],auto)
+  g.divorce=!list&&roll(g,'split')<.5
+ }else if(g.age>=72&&!did(g,'chess')&&did(g,'sunday')){
+  const group=g.sunday===1
+  let text,memo
+  if(list){
+   const call=g.home?'桂姨往你家寄了包花生。收件人和地址都写的「1802」。':g.out?'你早退了产权。桂姨说名册上不能划掉你，划了谁排在她后面？':
+   years>=20?'做了几十年邻居，没住过一天对门。桂姨过街还喊你「1802」。':'桂姨还喊你「1802」。那扇门，你们都没见过。'
+   text=call+(group?'桥头又开一桌。你拿名册点人，隔壁桌也有人答到。':'这回轮到你查眼睛。桂姨替你领了号，十八。她说后头还缺个零二。')
+   memo=(group?'又在桥头点了一桌人':'去查眼睛，桂姨替你领了号')+(g.home?'，她寄来的花生也认得家门。':g.out?'，退了产权也没从名册除名。':'，还是桂姨口中的「1802」。')
+  }else if(!group&&g.takeout){
+   text='桥头摆棋。阿盛把礼簿翻到最后一张面单。「你瞧，这个人每次要两碗。」对面观棋的老头说，我一个人吃的。'
+   memo='在棋摊认出了当年吃双份面的客人。'
+  }else if(!group){
+   text='桥头下棋，阿盛拿礼簿压住棋纸。「当初铺面要是朝东……」你把车挪了一格。「朝东也没用，你又少收了一碗钱。」'
+   memo='和阿盛下棋，还在争那间铺面该朝哪边。'
+  }else if(roll(g,'drift')<.5){
+   text='桥头饭店换了招牌。你翻礼簿找阿盛，号码少一位。添了个零，接电话的是家洗衣店。'
+   memo='照着礼簿找阿盛，拨通了一家洗衣店。'
+  }else{
+   text='桥头饭店，阿盛把葱挑到你碗里。你说早就不忌葱了。他说，知道，是我忌。'
+   memo='又和阿盛吃了碗面，多吃了一份葱。'
+  }
+  write(g,'chess',text,[],'蓝皮簿 · 旧人',{memo})
+ }
+}
+function sunday(g,i){
+ const list=g.thread==='list'
+ g.sunday=i
+ g.takeout=!list&&!i&&roll(g,'takeout')<.35
+ const [text,memo]=list?(i?
+ ['桂姨复查那天，你照名册订了两桌，托名册上的老邹陪桂姨。菜齐了才发觉，你把自己漏算了。大家给你拼了个角。','照名册凑了两桌，独独漏了自己。']:
+ ['你把订桌的电话交给名册上的老邹，陪桂姨去复查。散席照传过来，你俩正分一只热红薯。','错过聚餐，陪桂姨去复查，分了只红薯。']):(i?
+ ['阿盛约你搭伙卖面。你没接灶，只请他吃了碗面。他收回铺子的钥匙。礼簿上空了几年的地方，添了一圈碗印。','没接铺子的钥匙，礼簿上添了一圈碗印。']:
+ g.takeout?['你俩合开周日面馆，堂食只有两张桌。阿盛骑车送面，你把礼簿倒过来，从背面记单。','和阿盛合开周日面馆，礼簿背面写满了面单。']:
+ ['你俩合开了周日面馆。礼簿背面记了七个周日的账，光葱就买重了六回。第八回，灶还了人家。','和阿盛开了七个周日的面馆，末了把灶还了。'])
+ const divorce=g.divorce
+ write(g,'sunday',(divorce?'还记得阿盛离婚那晚，你陪他吃面到打烊。如今，':'')+text,[],'蓝皮簿 · 周日',{memo})
+}
+
+const volumes=['旧日 · 蓝皮簿','小城 · 第七件大衣','深空 · 三十六年','雾港 · 2077']
+const origins=[null,
+ ['冬夜替老邵看澡堂。六个人值班，公家发了第七件大衣给你，袖子长半尺。裁缝说，改袖口得拆掉缝着代班证的内袋。','留证，卷袖子','拆袋，改合身'],
+ ['老水塔顶有人给十八光年外的航标站校钟。值夜班能学发报，楼下的孩子们却缺个教他们认星星的。','上塔抄时码','留下教孩子'],
+ ['雾港夜班食堂试用电子面孔。以后换工作也能赊饭，但每一顿都得挂真名。','登记饭脸','领铁饭牌']]
+function note(g,id,text,memo){
+ write(g,id,text,[],volumes[g.world],{story:true,memo})
+}
+function storyPick(g,p,i){
+ const w=g.world
+ if(p.kind==='origin'){
+  g.origin=i
+  const [text,memo]=[null,
+   i?['裁缝拆下内袋交回澡堂。你生平头一次伸手就能摸到自己的手。','交回代班证，改了一双合身的袖子。']:['代班证缝在胸口。你端茶时总得先把袖口卷两圈。','把老澡堂的代班证留在大衣里。'],
+   i?['你拿针在纸盒底扎了七个眼。手电一照，北斗落在孩子们的鞋上。','留在塔下教孩子认星。']:['你接了夜班。第一行时码抄错了八分钟，正好够太阳光跑到地球。','到水塔顶学会了给远方的航标校钟。'],
+   i?['你领到一枚没有名字的饭牌。施师傅用勺子一敲，听响就给饭。','用一枚铁牌换夜饭。']:['你点了同意。施师傅让你刷脸，窗口问你要大碗还是沿用上次的脸盆。','把脸存在夜班食堂。']][w]
+  note(g,'originScene',text,memo);return
+ }
+ if(p.kind==='classroom'){
+  g.roof=i
+  note(g,'lesson',i?'你把纸盒交给盲校。学生拿针从反面扎出星座，你头一次用手摸到了北斗。':'你借到一间教室。学生们把纸盒里的北斗投到天花板，最远的星落在墙角。',i?'把针孔星图改成了能摸的星图。':'办了间屋顶有北斗的夜校。')
+  return
+ }
+ if(p.kind==='passkey'){
+  g.alias=i
+  note(g,'guest',i?'你关掉广播。吃完一碗馄饨，耳朵里终于只剩勺子碰瓷的声音。':'你按下寻人键。四块广告牌同时喊出你的旧名。施师傅从后厨探头：「两份醋，对吧？」',i?'关掉实名广播，独自吃完夜饭。':'拿四块屏幕上的真名换回一声招呼。')
+  return
+ }
+ g.choice=i
+ const [text,memo]=[null,
+  i?['你没交出大衣，照旧替夜班开门。表彰册上，老邵值过的四十个雪夜都算在锅炉名下。','保住代班，没替老邵纠正那张表。']:['你拆下内袋当众念出老邵的班次。掌声停后，他们给老邵补了奖状，也收回了你这张不合规的代班证。','替老邵作证，丢了代班的资格。'],
+  i?['你把十秒让给小学生。她敲了三声，等了七秒。她说，总得给那边留点插嘴的工夫。','把唯一一次发报让给了小学生。']:['你发出水塔拆除前最后一声汽笛。孩子举着写好的纸条，等发报灯灭了，折成一只船。','把汽笛声送往十八光年外。'],
+  i?['你拒绝合并档案。新脸领不到旧饭票。巷口的匿名小摊问你要不要香菜。你摇摇头。','舍了旧饭票，留下新面孔的清静。']:['你把两张脸并了户。食堂的门开了，门口的屏幕也亮了：「欢迎回来，欠过两份醋的那位。」','认领旧饭票，重新进了食堂。']][w]
+ note(g,'decisionScene',text,memo)
+}
+function storyYear(g){
+ const w=g.world,y=g.age
+ if(y===23&&g.origin==null){
+  const [ask,a,b]=origins[w]
+  return prompt(g,'origin',[],ask,[a,b],roll(g,'almanac'+w)<.5?0:1)
+ }
+ if(g.origin==null)return
+ const active=g.origin===0
+ if(w===1){
+  const hearing=g.job===7?36:43
+  if(y===hearing&&!did(g,'miss')&&g.choice==null){
+   if(!active)return note(g,'miss','澡堂核工龄，只收带钢印的代班证。你把两只手伸进合身的袖子，坐在台下。','没有钢印，没能上台。')
+   return prompt(g,'window',[],'老邵的夜班全记给了自动锅炉。要替他作证，得当众承认自己违规代班。',['拆内袋作证','保住代班'],g.stats[1]>=6?0:1)
+  }
+  if(y===56)note(g,'hall',g.choice===0?'老邵把奖状裁了条边，替你垫平那张总晃的桌子。':active?'澡堂年会上，你替锅炉上台领了一条毛巾。':'澡堂改卖成衣。店员量过你的袖长，说你穿的是标准号。')
+  if(y===71)note(g,'endScene',(g.home?'在新家收冬衣，':g.out?'整理退房单时，':'又一次打包搬家，')+(g.choice===0?'你摸到大衣里的一圈针脚。老邵把奖状的红边缝在那儿了。':active?'那件大衣收到了退休纪念品。你没有。':'你把大衣给了旧货铺。店主说，可惜少个内袋。'),g.choice===0?'大衣里多了老邵奖状的红边。':active?'替大衣签收退休礼。':'把合身的大衣卖给旧货铺。')
+ }
+ if(w===2){
+  if(y===39&&g.choice==null&&!did(g,'miss')){
+   if(!active)return note(g,'miss','拆塔前最后一次发报，只认值班簿上的签名。你带学生到河滩，数着红灯闪了十下。','没上值班簿，在塔下看完十秒。')
+   return prompt(g,'window',[],'水塔要拆。航标站会原样回传，来回三十六年。最后十秒，留给故乡的汽笛，还是给排在窗外的孩子？',['录下汽笛','让出十秒'],g.stats[1]>=7?1:0)
+  }
+  if(y===48&&!active&&g.roof==null)return prompt(g,'classroom',[],'塔下的孩子长大了，借到最后一笔教具费。是把当年的星图搬进夜校，还是送去盲校重制？',['投到天花板','做触摸星图'],g.stats[0]>=6?1:0)
+  if(y===48&&active)note(g,'halfway',g.choice?'当年的小学生来要录音，说想把那七秒空白留在毕业片里。':'汽笛厂来借母带，给新码头试音。天上的那一份，才走了四分之一。')
+  if(y===75)note(g,'endScene',(g.home?'在 1802 的窗边，':g.out?'在退房窗口对面的茶摊，':'在租屋的阳台，')+(!active?(g.roof?'你摸到一封凸点信。北斗下多了一行小字：「老师，这颗是你。」':'你认出学生们架的投影。北斗第七颗星还是歪的。'):g.choice?'航标回传三声轻响。七秒空白里，已经当了校长的她说了声「到」。':'收音机响了十秒。楼下卖鱼的抬头问，老码头又通船啦？'),!active?(g.roof?'摸到了学生寄来的星星。':'认出了学生们的北斗。'):g.choice?'和当年的小学生一起听完回信。':'听到了三十六年前发出的汽笛。')
+ }
+ if(w===3){
+  if(y===38)note(g,'face',active?'食堂停产旧款饭脸，免费换了一张。你对镜练习微笑，旧饭票却显示「查无此嘴」。':'饭脸换代。师傅敲了敲你的铁牌：「我们这个系统还没坏。」')
+  if(y===40&&!did(g,'bill2077')){
+   const paid=g.cards.find(c=>c.age===40&&c.paid)
+   const bill=g.out?'产权已退，催款屏破例只报天气。':!g.debt?'余额为零。系统发来一张「免催」电子贴纸。':paid?'房贷扣款 '+paid.paid+' 万，余 '+paid.debt+' 万。':'房贷余额 '+g.debt+' 万。今天只提醒，不扣款。'
+   note(g,'bill2077','2077 年，雾港。'+bill+(g.debt?(active?'换了脸，食堂不认识你，房贷倒认得。':'铁牌上没名字，账单上一笔没少。'):''),g.debt?'到了 2077 年，还在还房贷。':'2077 年，账已结清。')
+  }
+  if(y===41&&g.choice==null&&!did(g,'miss')){
+   if(!active)return note(g,'miss','食堂只给旧脸用户办合并。你绕过长队，拿铁牌换了最后一碗热汤。','没进合并名单，倒先喝上了汤。')
+   return prompt(g,'window',[],'恢复夜班食堂门禁，要把新旧面孔和消费记录永久相连。',['合并档案','另找小摊'],g.club?0:1)
+  }
+  if(y===49&&g.choice===0&&g.alias==null)return prompt(g,'passkey',[],'食堂搬走了。只有老会员能用全街广播找施师傅，真名会亮一分钟。',['亮名找人','关掉广播'],g.stats[1]>=7?0:1)
+  if(y===49&&g.choice===1)note(g,'stall','匿名摊挪了三条街。你循着炸葱味找过去，老板叫你「不要香菜」。')
+  if(y===73)note(g,'endScene',(g.home?'送饭机器停在 1802。':g.out?'产权注销了，饭点照旧。':'房子还没交，雾港先换了三次邮编。')+(!active?'施师傅退休那天，拿饭勺在你那块铁牌上敲了段快板。':g.choice?'摊主给你留了张凳子。椅背上写着「不要香菜」。':g.alias?'食堂寄来一份你从没公开过的菜单，厚得能垫桌脚。':'施师傅送来两瓶醋。标签上两张脸，一边一张。'),!active?'留下一块敲过快板的饭牌。':g.choice?'有了张署名「不要香菜」的凳子。':g.alias?'收到一本私藏菜单。':'收到施师傅的两瓶醋。')
+ }
+}
+
+;
+// Each page submits its expected revision. Old tabs and mirrors cannot replay rewards.
+const KEY='xu.weave.1802.v05', slot='line',storeName='timeline'
+let db,volatile=false,frozen=false
+const blank=()=>({rev:0,count:0,album:[],game:null,found:[],lessons:[],badges:[],lock:null})
+function cache(doc){
+ try{localStorage.setItem(KEY,JSON.stringify({rev:doc.rev,count:doc.count,step:doc.game?.position,found:doc.found}))}catch{}
+}
+function fresh(){return crypto.getRandomValues(new Uint32Array(1))[0]}
+function change(cur,cmd){
+ const n={...cur,rev:cur.rev+1}
+ // A preset uses the same start, yearly steps and decisions as a custom life.
+ if(cmd.type==='preset'){
+  if(cur.game&&!cur.game.demo)throw Error('请先走完这一生')
+  const seed=38,pair=offer(seed).slice(0,2)
+  n.game=change(blank(),{type:'start',seed,pair,points:freePoints(seed,pair),manual:true}).game
+  n.game.demo=true;n.trial=null;n.fork=null
+  return n
+ }
+ if(cmd.type==='leave')return {...n,game:null,trial:null,fork:null}
+ if(cmd.type==='rewind'&&cur.fork)return {...n,game:structuredClone(cur.fork),trial:null}
+ if(cmd.type==='lock'){
+  const choices=cur.album[0]?.profile.pair||[]
+  if(cur.game||!choices.includes(cmd.id))throw Error('只能选上一世的天赋')
+  return {...n,lock:cur.lock===cmd.id?null:cmd.id}
+ }
+ if(cmd.type==='start'){
+  if(cur.game)throw Error('请先走完这一生')
+  const {pair,seed,points}=cmd
+  if(pair.length!==2||pair[0]===pair[1]||pair.some(i=>!offer(seed,cur.lock).includes(i)))throw Error('天赋不可用')
+  if(!Array.isArray(points)||points.length!==3||points.some((v,i)=>!Number.isInteger(v)||v<0||v+1+pair.reduce((a,k)=>a+talents[k][2][i],0)>10)||points.reduce((a,b)=>a+b,0)!==6)throw Error('属性点分配有误')
+  n.game=birth(cmd,cur)
+  n.lock=null
+  return n
+ }
+ if(!cur.game)throw Error('这一生已经落幕')
+ const g=structuredClone(cur.game)
+ n.game=g
+ if(cmd.type==='pick'){
+  if(!g.manual||!g.pending)throw Error('这次选择已经落定')
+  resolveChoice(g,cmd.opt)
+ }else if(cmd.type==='next'){
+  if(g.pending)throw Error('先选一条路')
+  advance(g)
+ }else if(cmd.type==='finish')advance(g,true)
+ else throw Error('操作无效')
+ if(g.demo&&g.pending?.kind==='origin')n.fork=structuredClone(g)
+ if(g.done&&g.demo)return {...n,game:null,trial:g}
+ if(g.done){
+  n.count=g.round
+  n.game=null
+  n.album=[{source:g,profile:endProfile(g)},...cur.album].slice(0,24)
+  n.found=Array.from(new Set([...cur.found,g.item]))
+  n.lessons=Array.from(new Set([...cur.lessons,...g.lessons]))
+  n.badges=Array.from(new Set([...cur.badges,...g.earned]))
+ }
+ return n
+}
+function openDB(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open(KEY,1)
+  req.onupgradeneeded=()=>req.result.createObjectStore(storeName)
+  req.onerror=()=>reject(req.error)
+  req.onblocked=()=>reject(new Error('blocked'))
+  req.onsuccess=()=>{db=req.result;db.onversionchange=()=>{frozen=true;db.close()};resolve()}
+ })
+}
+function commit(expected,cmd){
+ if(frozen)return Promise.reject(Error('请重新打开游戏'))
+ if(volatile)return Promise.resolve({doc:cmd?change(expected,cmd):expected,stale:false})
+ return new Promise((resolve,reject)=>{
+  const t=db.transaction(storeName,cmd?'readwrite':'readonly')
+  const slotStore=t.objectStore(storeName),read=slotStore.get(slot)
+  let doc,stale=false,err
+  read.onsuccess=()=>{
+   try{
+    doc=read.result||blank()
+    if(cmd){
+     stale=doc.rev!==expected.rev
+     if(!stale){doc=change(doc,cmd);slotStore.put(doc,slot)}
+    }
+   }catch(e){err=e;t.abort()}
+  }
+  t.oncomplete=()=>{cache(doc);resolve({doc,stale})}
+  t.onabort=()=>reject(err||t.error||Error('未能落盘'))
+ })
+}
+
+;
+const $=s=>document.querySelector(s),app=$('#app')
+const build='v0.5.0 · 8d8746b6'
+let doc=blank(),page='cover',timer,playing=false,speed=1,busy=false,selected=[],allocation=[2,2,2],seed=fresh(),book=0,previousPage=''
+const ico=id=>'<canvas class="icon" data-icon="'+id+'" aria-hidden="true"></canvas>'
+const b=(k,t,style='',off=false)=>'<button data-do="'+k+'" class="'+style+'" '+(off?'disabled':'')+'>'+t+'</button>'
+const nav=(t,action=b('archive','人生簿'))=>'<nav><strong>'+ico('gift')+t+'</strong>'+action+'</nav>'
+const tag=(s,cls='')=>'<span class="chip '+cls+'">'+s+'</span>'
+const foot=()=>'<div class="foot">虚构人生体验　·　'+build+(volatile?'　·　本次无法存档':'')+'</div>'
+const names=ids=>ids.map(i=>talents[i][0]).join(' · ')
+const slip=()=>'<div class="ticket"><div class="between"><span>特等奖</span><span>必得　× 1</span></div><h2>许老板的负债　<b>36 万</b></h2><p>随奖附赠　1802 室一套（未交付）</p></div>'
+const portraitTag=k=>'<canvas class="face" data-face="'+k+'" aria-hidden="true"></canvas>'
+function newButtons(){
+ return '<div class="actions">'+b('custom','自己挑天赋，过一生','main')+b('random',doc.count?'再随机过一生　↻':'随机过一生　▶','light')+b('preset','示范局 · 丁丁的夜班 <small>预填天赋和底子，选快递员看 2077</small>','bookbtn')+'</div>'
+}
+function trialPage(){
+ const g=doc.trial
+ return nav('示范局 · 丁丁',b('leave','退出示范'))+'<section class="pane">'+biography(g)+'<div class="actions">'+(doc.fork?b('rewind','回到 23 岁改选','main'):'')+b('preset','从出生再来','light')+b('leave','回到正式人生')+'</div><details><summary>展开完整年表</summary>'+g.cards.map(entry).join('')+'</details></section>'
+}
+function cover(){
+ return '<div class="cover">'+nav('重生　/　流年篇 · 一生相逢')+
+ '<div class="hero"><canvas id="sky" aria-hidden="true"></canvas><h1><b>重生，</b><br>我回到了拿到<br><em>许总大礼包</em>的那一天</h1></div><section class="pane">'+slip()+
+ '<p class="intro">长大后必中奖。至于会遇见谁，要看你生在哪年、做哪行。</p>'+
+ newButtons()+'</section>'+foot()+'</div>'
+}
+function draft(){
+ const remaining=2-selected.length
+ return nav('第 '+(doc.count+1)+' 世　/　挑天赋',b('home','返回'))+'<section class="pane"><h2>你想带什么来人间？</h2><p class="hint">选两项。这一生遇到岔路时，会停下来等你选。</p>'+
+ '<div class="draft">'+offer(seed,doc.lock).map(i=>{
+ const [name,brief,delta]=talents[i],on=selected.includes(i)
+ return b('trait-'+i,(on?'◆ ':'◇ ')+name+'<small>'+(i===doc.lock?'上世保留 · ':'')+brief+'</small><div class="benefit">'+delta.map((v,k)=>v?meters[k]+' +'+v:'').filter(Boolean).join('　')+'</div>',on?'sel':'',!on&&!remaining)
+ }).join('')+'</div><div class="actions">'+b('allocate',remaining?'还要选 '+remaining+' 项':'分配 6 点底子　▶','main',!!remaining)+'</div></section>'+foot()
+}
+const baseStat=i=>1+selected.reduce((sum,id)=>sum+talents[id][2][i],0)
+const spare=()=>6-allocation.reduce((a,b)=>a+b,0)
+function allocate(){
+ const left=spare()
+ return nav('第 '+(doc.count+1)+' 世　/　分底子',b('back','重选天赋'))+
+ '<section class="pane"><h2>你从小就擅长什么？</h2><div class="note">'+names(selected)+'<br>天赋已算入底子。另有 6 点，先替你平分了。</div>'+
+ meters.map((v,i)=>{
+ const stat=allocation[i]+baseStat(i)
+ return '<div class="allocTitle">'+['手巧，能看出水管和图纸的门道','招人喜欢，更容易把邻居聚在一起','心里有劲，挨了催款也撑得住'][i]+'</div>'+
+ '<div class="alloc"><b>'+v+' '+stat+'</b><div><div class="track">'+Array.from({length:10},(_,j)=>'<i class="'+(j<stat?'on':'')+'"></i>').join('')+'</div><small>底子 '+baseStat(i)+'　另加 '+allocation[i]+'</small></div>'+b('less-'+i,'−','',!allocation[i])+b('more-'+i,'＋','',!left||stat>=10)+'</div>'
+ }).join('')+'<div class="actions">'+b('start',left?'还可分配 '+left+' 点':'带着这些出生　▶','main',!!left)+'</div></section>'+foot()
+}
+const hints={'总表编号':'这串数字串着好几栋楼。下次验房，把邻居和图纸一起带上。','箱底复写联':'下次领奖，别急着下台，摸摸箱底。','图纸暗记':'再经过工地时，试试把蓝图倒过来看。','联名名册':'记住第一个签名的人，找他问问同批的回执。'}
+const house=s=>s.debt===null?'尚未中奖':s.out?'已退回':s.home?'已入住':'未交付'
+const balance=s=>s.debt?'余债 '+s.debt+' 万':'已结清 · 已免责'
+const giftLine=s=>s.debt===null?'':'<div class="between debt '+(s.debt?'':'free')+'"><span>1802　'+house(s)+'</span><b>'+balance(s)+'</b></div>'
+const aspect=(s,n)=>s.age<18?'kid':n%3===1?'self':n%3===0?'post':'foreman'
+function head(g,s,c){
+ return nav((g.demo?'示范 · ':'第 '+g.round+' 世 · ')+s.nick+(g.era<.32?' / '+(2037+g.age):''),g.demo?((doc.fork&&g.origin!=null?b('rewind','回到23岁'):'')+b('leave','退出')):b('archive','人生簿'))+
+ '<div class="hud"><div class="person">'+portraitTag(aspect(c,g.seed))+'<div class="bio"><div class="between"><b class="age">'+c.age+' 岁</b><span>'+(c.job||s.place)+'</span></div><small>'+names(g.pair)+'</small></div></div>'+
+ '<div class="meters">'+meters.map((label,i)=>'<div style="--c:'+['#ffcd5f','#84e6c4','#f3a0ae'][i]+'"><div class="between"><span>'+label+'</span><b>'+c.stats[i]+'</b></div><div class="track">'+Array.from({length:10},(_,j)=>'<i class="'+(j<c.stats[i]?'on':'')+'"></i>').join('')+'</div></div>').join('')+'</div>'+giftLine(c)+'</div>'
+}
+function entry(c){
+ const indicators=c.diff.map((v,i)=>v?tag(meters[i]+(v>0?' +':' ')+v,v>0?'good':'bad'):'').join('')
+ return '<article class="entry '+(c.story?'episode':c.gift?'great':c.clue||c.trace?'memory':'')+'"><div class="year">'+c.age+' 岁</div><div>'+(c.type?tag(c.type):'')+indicators+
+ (c.paid?tag('还款 '+c.paid+' 万 · 余 '+c.debt+' 万','good'):c.waived?tag('核销 '+c.waived+' 万 · 余债 0','good'):'')+
+ (c.id==='bill2077'?vignette(3):'')+'<p>'+c.text+'</p>'+(c.age===0?'<div class="born"><canvas data-print="'+(c.text.includes('渡口')?'ferry':c.text.includes('菜市场')?'market':'chalk')+'"></canvas></div>':'')+(c.gift?slip():'')+(c.trace?tag('前世的'+c.trace,'good'):'')+(c.item?tag('留念　'+c.item,'good'):'')+
+ (c.clue?tag('记到下辈子 · '+c.clue,'good')+'<div class="follow">'+hints[c.clue]+'</div>':'')+(c.medals||[]).map(n=>tag('★ '+n,'award')).join('')+'</div></article>'
+}
+function pending(){return !!doc.game?.pending}
+function choiceText(g,c,i){
+ const label=c.options[i]
+ if(['origin','window','classroom','passkey'].includes(c.kind))return label
+ if(c.kind==='sunday')return label+'<small>'+((g.thread==='list'?['错过合影','托人陪诊']:['搭上周末','不接铺子'])[i])+'</small>'
+ if(c.kind==='exit')return label+'<small>'+(i?'保留产权与余债':'余债清零 · 免责')+'</small>'
+ const job=c.kind==='job',option=job?trades[c.ids[i]]:forks[c.ids[0]][1][i]
+ const index=option[job?1:3],points=Math.min(job?1:2,10-g.stats[index])
+ const clue=job?({2:'管线',7:'账本',1:'胶片'}[c.ids[i]]||''):({plan:'图纸',group:'名册'}[option[5]]||'')
+ return label+'<small>'+meters[index]+(points?' +'+points:'已满')+(clue?' · '+clue:'')+'</small>'
+}
+function buttons(){
+ const g=doc.game,c=g.pending
+ if(c){
+  return '<p><b>'+c.age+' 岁</b>　'+c.ask+'</p><div class="row pick">'+c.options.map((v,i)=>b('pick-'+i,choiceText(g,c,i),i===0?'main':'light')).join('')+'</div><div class="small">'+b('fate','随缘，也可以替我选')+'</div>'
+ }
+ return '<div class="row">'+b('play',playing?'暂停':'继续 ▶','main')+b('next','下一条')+b('speed',speed===1?'1× 速度':'3× 速度')+b('finish','看完一生')+'</div>'
+}
+function running(){
+ const g=doc.game,s=g,events=s.cards,c={...events.at(-1),age:g.age}
+ return '<div class="run">'+head(g,s,c)+'<div id="log" tabindex="0" aria-label="人生经历">'+events.map(entry).join('')+'</div><div class="bar">'+buttons()+'</div></div>'
+}
+function bookTitle(p){
+ if(p.publicGood)return '家家灯火'
+ if(p.out)return '名字从合同上消失了'
+ if(p.home&&!p.debt)return '钥匙终于只是一把钥匙'
+ if(p.home)return p.work+'的新家'
+ if(!p.debt)return '无债的'+p.work
+ if(p.child)return '给'+p.child+'留一盏灯'
+ if(p.partner)return '有人一起等'
+ return '一个'+p.work+'的一生'
+}
+function replay(idx){
+ const {profile:p,source:g}=doc.album[idx],s=g,found=g.cards.find(e=>e.id==='late')
+ const txt=p.publicGood?'整片楼都交了房。':p.out?'产权退回，追偿终止。':p.home?'你住进了 1802。':'这辈子，你没等到交房。'
+ const img=p.partner?'studio':p.item.includes('锅')?'soup':p.work==='宠物店店员'?'cat':p.place.includes('渡口')?'ferry':g.seed%2?'market':'chalk'
+ return nav('第 '+g.round+' 世　/　人生存根',page==='read'?b('archive','返回人生簿'):b('archive','人生簿'))+
+ '<section class="yearbook pane"><div class="between"><div><div class="big">'+p.nick+'　·　'+p.end+' 岁</div><b>'+p.place+'　/　'+p.work+'</b></div>'+portraitTag(aspect({age:p.end},g.seed))+'</div>'+
+ biography(g)+'<figure class="frame"><canvas data-print="'+img+'"></canvas></figure><h2>'+bookTitle(p)+'</h2><p class="quote">'+ (found?.text||p.item)+'</p>'+
+ '<div class="receipt"><div class="between"><span>'+p.gift+' 岁中奖</span><b>'+balance(p)+'</b></div><small>'+txt+'累计还了 '+p.repay+' 万。'+(p.debt?'':'余下 '+(36-p.repay)+' 万已核销。')+'</small></div>'+
+ '<div class="caption">这一世留下来的</div><b>'+p.item+'</b><small>'+names(p.pair)+'</small>'+
+ (p.earned.length?'<p class="smallType">★ '+p.earned.join('　★ ')+'</p>':'')+
+ (!p.lessons.length&&!g.past.length?'<div class="note">那天签收时，纸箱底好像有点蓝。下回，找个认得小字的人多看一眼。</div>':'')+
+ p.lessons.map(k=>'<div class="note"><b>'+k+'</b>　'+hints[k]+'</div>').join('')+
+ '<details><summary>从出生再读一遍　·　'+s.cards.length+' 件事</summary>'+s.cards.map(entry).join('')+'</details>'+
+ (page==='read'?b('archive','回到人生簿','light'):'<div class="caption">下辈子的六个候选天赋，可留一个位置</div><div class="picks">'+p.pair.map(i=>b('keep-'+i,(doc.lock===i?'◆ ':'◇ ')+talents[i][0],doc.lock===i?'sel':'')).join('')+'</div>'+newButtons())+'</section>'+foot()
+}
+function archive(){
+ return nav('人生簿　/　'+doc.count+' 世',b('return','返回'))+'<div class="archive"><h2>舍不得丢的东西　'+doc.found.length+'</h2><p>'+(doc.found.join('、')||'第一次过完一生，看看口袋里留下了什么。')+'</p>'+
+ (doc.lessons.length?'<h2>带去来生的线索</h2>'+doc.lessons.map(k=>'<p><b>'+k+'</b>　'+hints[k]+'</p>').join(''):'')+
+ (doc.badges.length?'<h2>值得记一笔</h2><p>★ '+doc.badges.join('　★ ')+'</p>':'')+
+ doc.album.map(({profile:p,source:g},i)=>b('read-'+i,'第 '+g.round+' 世　'+p.nick+'　'+p.end+' 岁<small>'+p.work+'　·　'+p.item+'</small>','record')).join('')+
+ '<details><summary>关于这场人生</summary><p>每一世都从出生开始，逐年推演，略过风平浪静的年份。手艺、人缘和心气会影响工作、关系、还款和房子的走向。随机模式不必操作。自选模式遇到岔路会等你，「看完一生」将替你决定剩余的选择。</p><p>大礼包必然在成年后出现。这个虚构世界里，工钱一生最多还三次，每次最多 8 万。第一世就算住进 1802，仍有至少 12 万余债。留意回单和别人的签名，带着线索再来。</p><p>不设总分。手里的东西、关系和债务每次重置，留念保存在人生簿里。只在本浏览器保存最近 24 世的故事，留念、线索和成就长期保留。离线文件换位置可能产生新存档。</p></details>'+foot()+'</div>'
+}
+function paint(){
+ const v=$('#sky')
+ if(v)paintScene(v,null,'intro')
+}
+function render(){
+ app.innerHTML=page==='trial'?trialPage():page==='cover'?cover():page==='draft'?draft():page==='points'?allocate():page==='run'?running():page==='archive'?archive():replay(page==='read'?book:0)
+ app.querySelectorAll('[data-icon]').forEach(c=>sprite(c,c.dataset.icon))
+ app.querySelectorAll('[data-face]').forEach(c=>portrait(c,c.dataset.face))
+ app.querySelectorAll('[data-print]').forEach(c=>printScene(c,c.dataset.print))
+ paint()
+ if($('#log'))$('#log').scrollTop=$('#log').scrollHeight
+ window.scrollTo(0,0)
+}
+function stop(){
+ clearTimeout(timer);playing=false
+}
+function plan(){
+ clearTimeout(timer)
+ if(!playing||page!=='run'||pending())return
+ const g=doc.game,c=g.cards.at(-1),same=g.cards.filter(e=>e.age===c.age)
+ timer=setTimeout(()=>submit({type:'next'}),Math.round((c.id==='bill2077'?5100*speed:g.gift===c.age?5100:Math.max(1550,same.reduce((n,e)=>n+e.text.length,0)*59))/speed))
+}
+function sync(){
+ stop()
+ page=doc.game?'run':doc.trial?'trial':doc.album.length?'result':'cover'
+ selected=[];seed=fresh()
+}
+function updateBar(){
+ if($('.bar'))$('.bar').innerHTML=buttons()
+}
+async function submit(cmd){
+ if(busy)return
+ clearTimeout(timer);busy=true
+ try{
+  const next=await commit(doc,cmd)
+  doc=next.doc
+  $('#alert').textContent=''
+  if(next.stale||!cmd){
+   sync()
+   if(next.stale)$('#alert').textContent='另一页已经往前走了，已同步。'
+  }else if(doc.game){
+   page='run'
+   if(['preset','start','pick','rewind'].includes(cmd.type))playing=true
+   if(cmd.type==='preset')speed=3
+   if(cmd.type==='start')speed=1
+  }else if(cmd.type!=='lock')sync()
+  const y=cmd?.type==='lock'?window.scrollY:0
+  render();plan()
+  if(y)window.scrollTo(0,y)
+ }catch(e){stop();$('#alert').textContent='进度未更新。'+e.message;updateBar()}
+ finally{busy=false}
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-do]')
+ if(!el||!el.isConnected||el.disabled||busy)return
+ const [k,param]=el.dataset.do.split('-')
+ if(['preset','rewind','leave'].includes(k)){stop();return submit({type:k})}
+ if(k==='random'||k==='start'){
+  const pair=k==='random'?offer(seed,doc.lock).slice(0,2):selected.slice()
+  return submit({type:'start',seed,pair,points:k==='random'?freePoints(seed,pair):allocation.slice(),manual:k==='start'})
+ }
+ if(k==='allocate'){allocation=[2,2,2];page='points'}
+ if(k==='back')page='draft'
+ if(k==='less'&&allocation[+param]>0)allocation[+param]--
+ if(k==='more'&&spare()&&allocation[+param]+baseStat(+param)<10)allocation[+param]++
+ if(k==='keep')return submit({type:'lock',id:+param})
+ if(k==='custom'){selected=[];page='draft'}
+ if(k==='home')page=doc.album.length?'result':'cover'
+ if(k==='trait')selected=selected.includes(+param)?selected.filter(i=>i!==+param):[...selected,+param]
+ if(k==='archive'){if(page!=='read')previousPage=page;stop();page='archive'}
+ if(k==='read'){book=+param;page='read'}
+ if(k==='return')page=previousPage||'cover'
+ if(k==='play'){
+  if(playing)stop()
+  else{playing=true;plan()}
+  updateBar();return
+ }
+ if(k==='speed'){speed=speed===1?3:1;updateBar();plan();return}
+ if(k==='next'||k==='finish'){stop();return submit({type:k})}
+ if(k==='pick'||k==='fate')return submit({type:'pick',opt:k==='pick'?+param:doc.game.pending.auto})
+ render()
+})
+app.addEventListener('scroll',e=>{
+ if(e.target.id==='log'&&e.target.isConnected&&playing&&e.target.scrollHeight-e.target.clientHeight-e.target.scrollTop>38){
+  stop();updateBar()
+ }
+},true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();updateBar()}})
+window.addEventListener('resize',paint)
+window.addEventListener('pageshow',e=>{if(e.persisted&&!volatile&&!busy)submit()})
+async function boot(){
+ try{await openDB()}catch{volatile=true}
+ await submit()
+}
+boot()
+
+function biography(g){
+ const moments=g.cards.filter(c=>c.memo).map(c=>c.age+' 岁，'+c.memo)
+ if(!g.thread&&did(g,'closer')){
+  const notes=['和争烧饼的人成了家。','和撑伞的人分了手，伞留在公交站。','和一起在医院守夜的邻居约好，老了要一起煮面。','给自己做了件花衬衫。','替借住的兔子拍了证件照。','和当年借橡皮的同桌领了证。','每周六开一间恐龙医院，专修玩具。']
+  moments.push(g.bag.closer+' 岁，'+notes[g.bond])
+ }
+ const home=g.out?'退回了产权':g.home?'住进了 1802':'没等到交房'
+ return (g.world?'<strong>'+volumes[g.world]+'</strong>':'')+'<div class="leaf"><b>'+g.nick+'小传　/　'+g.age+' 岁</b><p>生在'+g.place+'，第一份工是'+trades[g.job][0]+'。</p>'+
+ [...moments,g.bag.souvenir+' 岁，'+(g.thread==='list'?'在桥头替桂姨他们抄了名册。':g.thread?'在桥头替阿盛记礼。':'留下了'+g.item+'。')].sort((a,b)=>parseInt(a)-parseInt(b)).map(m=>'<p>'+m+'</p>').join('')+'<p>这一生'+home+'，还了 '+g.repay+' 万，'+(g.debt?'余债 '+g.debt+' 万。':'账已结清。')+'</p></div>'
+}
+
+})();</script></body></html>
